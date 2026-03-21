@@ -39,7 +39,7 @@ export default function Home() {
           <div className="space-y-6 text-gray-700 max-w-3xl mx-auto">
 
             {/* 2025 */}
-            <div className="bg-white shadow-md rounded-xl p-6">
+            <div className="bg-card shadow-md rounded-xl p-6">
               <h3 className="text-2xl font-semibold mb-1">Monter Automatyki — Dec Poland Tekpro</h3>
               <p className="text-sm text-gray-500 mb-3">Lipiec 2025 – Wrzesień 2025 · 3 miesiące</p>
               <p>
@@ -52,7 +52,7 @@ export default function Home() {
             </div>
 
             {/* 2024 */}
-            <div className="bg-white shadow-md rounded-xl p-6">
+            <div className="bg-card shadow-md rounded-xl p-6">
               <h3 className="text-2xl font-semibold mb-1">Monter Automatyki — Dec Poland Tekpro</h3>
               <p className="text-sm text-gray-500 mb-3">Maj 2024 – Wrzesień 2024 · 5 miesięcy</p>
               <p>
@@ -63,7 +63,7 @@ export default function Home() {
             </div>
 
             {/* 2023 (3 mies) */}
-            <div className="bg-white shadow-md rounded-xl p-6">
+            <div className="bg-card shadow-md rounded-xl p-6">
               <h3 className="text-2xl font-semibold mb-1">Praktykant — Dec Poland Tekpro</h3>
               <p className="text-sm text-gray-500 mb-3">Czerwiec 2023 – Sierpień 2023 · 3 miesiące</p>
               <p>
@@ -73,7 +73,7 @@ export default function Home() {
             </div>
 
             {/* 2023 (1 mies) */}
-            <div className="bg-white shadow-md rounded-xl p-6">
+            <div className="bg-card shadow-md rounded-xl p-6">
               <h3 className="text-2xl font-semibold mb-1">Praktykant — Dec Poland Tekpro</h3>
               <p className="text-sm text-gray-500 mb-3">Marzec 2023 · 1 miesiąc</p>
               <p>
@@ -82,7 +82,7 @@ export default function Home() {
             </div>
 
             {/* ENERVIGO */}
-            <div className="bg-white shadow-md rounded-xl p-6">
+            <div className="bg-card shadow-md rounded-xl p-6">
               <h3 className="text-2xl font-semibold mb-1">Praktykant — ENERVIGO</h3>
               <p className="text-sm text-gray-500 mb-3">Listopad 2021 · 1 miesiąc</p>
               <p>
@@ -93,13 +93,13 @@ export default function Home() {
           </div>
         </motion.section>
 
-        {/* 🔥 UMIEJĘTNOŚCI — TERAZ NAD PROJEKTAMI */}
+        {/* UMIEJĘTNOŚCI */}
         <motion.section id="skills" className="scroll-mt-24">
           <h2 className="text-4xl font-bold mb-8 text-gray-800 text-center">Umiejętności</h2>
 
           <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
 
-            <div className="bg-white shadow-md rounded-xl p-6">
+            <div className="bg-card shadow-md rounded-xl p-6">
               <h3 className="text-xl font-semibold mb-2">Automatyka i elektryka</h3>
               <ul className="list-disc ml-5 space-y-1 text-gray-700">
                 <li>Prefabrykacja szaf sterowniczych</li>
@@ -110,7 +110,7 @@ export default function Home() {
               </ul>
             </div>
 
-            <div className="bg-white shadow-md rounded-xl p-6">
+            <div className="bg-card shadow-md rounded-xl p-6">
               <h3 className="text-xl font-semibold mb-2">Technika i narzędzia</h3>
               <ul className="list-disc ml-5 space-y-1 text-gray-700">
                 <li>Obróbka mechaniczna paneli</li>
@@ -121,7 +121,7 @@ export default function Home() {
               </ul>
             </div>
 
-            <div className="bg-white shadow-md rounded-xl p-6">
+            <div className="bg-card shadow-md rounded-xl p-6">
               <h3 className="text-xl font-semibold mb-2">Oprogramowanie</h3>
               <ul className="list-disc ml-5 space-y-1 text-gray-700">
                 <li>CAD 3D (Fusion 360 / SolidWorks)</li>
@@ -131,7 +131,7 @@ export default function Home() {
               </ul>
             </div>
 
-            <div className="bg-white shadow-md rounded-xl p-6">
+            <div className="bg-card shadow-md rounded-xl p-6">
               <h3 className="text-xl font-semibold mb-2">Kompetencje miękkie</h3>
               <ul className="list-disc ml-5 space-y-1 text-gray-700">
                 <li>Dokładność i precyzja</li>
@@ -145,13 +145,12 @@ export default function Home() {
           </div>
         </motion.section>
 
-        {/* 🔥 PROJEKTY — TERAZ POD UMIEJĘTNOŚCIAMI */}
+        {/* PROJEKTY */}
         <section id="projects" className="scroll-mt-24">
           <h2 className="text-4xl font-bold mb-8 text-gray-800">Projekty</h2>
 
           <div className="grid md:grid-cols-2 gap-8">
 
-            {/* TYLKO 2 PIERWSZE PROJEKTY */}
             <ProjectCard
               title="Ramię robotyczne"
               description="Samodzielnie zaprojektowane i wykonane ramię robotyczne w technologii druku 3D."
@@ -178,7 +177,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Certyfikaty */}
+        {/* CERTYFIKATY */}
         <section id="certificates" className="scroll-mt-24">
           <h2 className="text-4xl font-bold mb-8 text-gray-800">Certyfikaty</h2>
 
@@ -210,7 +209,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Kontakt */}
+        {/* KONTAKT */}
         <motion.section id="contact" className="text-center scroll-mt-24">
           <h2 className="text-4xl font-bold mb-4 text-gray-800">Kontakt</h2>
 

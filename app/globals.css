@@ -6,21 +6,24 @@ html {
 }
 
 :root {
-  --background: #ffffff;
+  --background: #faf7f2; /* jasny beż */
   --foreground: #171717;
+  --card: #ffffff;       /* czysta biel dla kart i navbaru */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #ffffff;
+    --background: #faf7f2; /* w dark mode też beż */
     --foreground: #171717;
+    --card: #ffffff;       /* białe karty również w dark mode */
   }
 }
 

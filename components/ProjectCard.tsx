@@ -14,7 +14,7 @@ export default function ProjectCard({ title, description, image, link }: Project
 
   return (
     <Wrapper href={link} className="block">
-      <div className="bg-white shadow-lg rounded-xl p-6 hover:shadow-2xl transition-shadow cursor-pointer fade-in">
+      <div className="bg-card shadow-sm rounded-xl p-6 hover:shadow-md transition-shadow cursor-pointer fade-in">
         <div className="flex items-center mb-2 space-x-2">
           <FaRobot className="text-blue-500" />
           <h3 className="font-semibold text-xl">{title}</h3>
