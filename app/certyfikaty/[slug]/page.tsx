@@ -10,53 +10,27 @@ type Certificate = {
   image: string;
 };
 
+// 🔥 Slug obsługuje TYLKO certyfikaty, które NIE mają własnych stron
 const certificates: Record<string, Certificate> = {
-  elm06: {
-    title: "ELM.06 – Montaż i konserwacja instalacji elektrycznych",
-    description: `
-      Pełny opis certyfikatu ELM.06.
-      Możesz dodać zdjęcie certyfikatu, zakres uprawnień,
-      datę uzyskania, numer dokumentu itd.
-    `,
-    image: "/certyfikaty-files/elm06-big.jpg",
-  },
-
-  elm03: {
-    title: "ELM.03 – Obsługa układów automatyki przemysłowej",
-    description: `
-      Szczegółowy opis certyfikatu ELM.03.
-      Zakres egzaminu, zdobyte umiejętności, zdjęcie certyfikatu.
-    `,
-    image: "/certyfikaty-files/elm03-big.jpg",
-  },
-
-  toeic: {
-    title: "TOEIC C1 – Zaawansowany angielski",
-    description: `
-      Wynik egzaminu TOEIC, opis poziomu C1,
-      zdjęcie certyfikatu, zakres kompetencji językowych.
-    `,
-    image: "/certyfikaty-files/toeic.jpg",
-  },
-
-  sep: {
-    title: "SEP – Uprawnienia elektryczne",
-    description: `
-      Uprawnienia SEP do 1kV.
-      Możesz dodać zdjęcie certyfikatu, numer uprawnień,
-      zakres prac, datę ważności.
-    `,
-    image: "/certyfikaty-files/sep.jpg",
-  },
+  // Przykład przyszłego certyfikatu:
+  // "nowy-cert": {
+  //   title: "Nowy certyfikat",
+  //   description: "Opis nowego certyfikatu.",
+  //   image: "/certyfikaty-files/placeholder.jpg",
+  // },
 };
 
-export default function CertificatePage({ params }: { params: Promise<{ slug: string }> }) {
+export default function CertificatePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = use(params);
   const router = useRouter();
   const search = useSearchParams();
 
   const cert = certificates[slug];
-  if (!cert) return notFound();
+  if (!cert) return notFound(); // jeśli nie ma w slug → 404 (i dobrze)
 
   const backTarget =
     search.get("from") === "all" ? "/certyfikaty" : "/#certificates";
@@ -78,7 +52,6 @@ export default function CertificatePage({ params }: { params: Promise<{ slug: st
       </button>
 
       <main className="pt-24 max-w-4xl mx-auto p-4 space-y-8">
-
         <h1 className="text-4xl font-bold">{cert.title}</h1>
 
         <p className="text-gray-700 whitespace-pre-line">
