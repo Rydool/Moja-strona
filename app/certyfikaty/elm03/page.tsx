@@ -1,12 +1,7 @@
 "use client";
-export const dynamic = "error";
-export const runtime = "edge";
-export const revalidate = 0;
-
 
 import Navbar from "../../../components/Navbar";
 import { useRouter, useSearchParams } from "next/navigation";
-
 
 export default function Elm03Page() {
   const router = useRouter();
