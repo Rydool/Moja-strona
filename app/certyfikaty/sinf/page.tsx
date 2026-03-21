@@ -43,13 +43,13 @@ export default function SinfPage() {
           <h1 className="text-4xl font-bold mb-6">Służba Informacyjna</h1>
 
           <a
-            href="/certyfikaty/sinf.pdf"
+            href="/certyfikaty-files/sinf.pdf"
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src="/certyfikaty/sinf.jpg"
+              src="/certyfikaty-files/sinf.jpg"
               alt="Certyfikat Służby Informacyjnej"
               className="w-full rounded-xl shadow-lg cursor-pointer fade-in"
             />

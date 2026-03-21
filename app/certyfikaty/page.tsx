@@ -35,42 +35,42 @@ export default function AllCertificates() {
             title="ELM.06"
             description="Montaż i konserwacja instalacji elektrycznych"
             link="/certyfikaty/elm06?from=all"
-            image="/certyfikaty/elm06-big.jpg"
+            image="/certyfikaty-files/elm06-big.jpg"
           />
 
           <CertificateCard
             title="ELM.03"
             description="Obsługa układów automatyki przemysłowej"
             link="/certyfikaty/elm03?from=all"
-            image="/certyfikaty/elm03-big.jpg"
+            image="/certyfikaty-files/elm03-big.jpg"
           />
 
           <CertificateCard
             title="SEP"
             description="Uprawnienia elektryczne"
             link="/certyfikaty/sep?from=all"
-            image="/certyfikaty/sep.jpg"
+            image="/certyfikaty-files/sep.jpg"
           />
 
           <CertificateCard
             title="TOEIC C1"
             description="Zaawansowana znajomość języka angielskiego"
             link="/certyfikaty/toeic?from=all"
-            image="/certyfikaty/toeic.jpg"
+            image="/certyfikaty-files/toeic.jpg"
           />
 
           <CertificateCard
             title="Służba Informacyjna"
             description="Zaświadczenie o ukończeniu kursu"
             link="/certyfikaty/sinf?from=all"
-            image="/certyfikaty/sinf.jpg"
+            image="/certyfikaty-files/sinf.jpg"
           />
 
           <CertificateCard
             title="Wkrótce"
             description="Miejsce na przyszły certyfikat"
             link="/certyfikaty/placeholder?from=all"
-            image="/certyfikaty/placeholder.jpg"
+            image="/certyfikaty-files/placeholder.jpg"
           />
 
         </div>

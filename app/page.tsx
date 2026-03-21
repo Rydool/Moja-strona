@@ -263,14 +263,14 @@ export default function Home() {
               title="ELM.06"
               description="Montaż i konserwacja instalacji elektrycznych"
               link="/certyfikaty/elm06"
-              image="/certyfikaty/elm06-big.jpg"
+              image="/certyfikaty-files/elm06-big.jpg"
             />
 
             <CertificateCard
               title="ELM.03"
               description="Obsługa układów automatyki przemysłowej"
               link="/certyfikaty/elm03"
-              image="/certyfikaty/elm03-big.jpg"
+              image="/certyfikaty-files/elm03-big.jpg"
             />
 
           </div>
@@ -287,7 +287,7 @@ export default function Home() {
 
       </main>
 
-      {/* STOPKA — motion.section na samym dole */}
+      {/* STOPKA */}
       <motion.section
         id="contact"
         className="bg-white border-t py-10 mt-20 scroll-mt-24"

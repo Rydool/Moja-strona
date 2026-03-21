@@ -43,13 +43,13 @@ export default function ToeicPage() {
           <h1 className="text-4xl font-bold mb-6">Certyfikat TOEIC C1</h1>
 
           <a
-            href="/certyfikaty/toeic.pdf"
+            href="/certyfikaty-files/toeic.pdf"
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src="/certyfikaty/toeic.jpg"
+              src="/certyfikaty-files/toeic.jpg"
               alt="Certyfikat TOEIC"
               className="w-full rounded-xl shadow-lg cursor-pointer fade-in"
             />

@@ -18,7 +18,7 @@ const certificates: Record<string, Certificate> = {
       Możesz dodać zdjęcie certyfikatu, zakres uprawnień,
       datę uzyskania, numer dokumentu itd.
     `,
-    image: "/cert-elm06.jpg",
+    image: "/certyfikaty-files/elm06-big.jpg",
   },
 
   elm03: {
@@ -27,7 +27,7 @@ const certificates: Record<string, Certificate> = {
       Szczegółowy opis certyfikatu ELM.03.
       Zakres egzaminu, zdobyte umiejętności, zdjęcie certyfikatu.
     `,
-    image: "/cert-elm03.jpg",
+    image: "/certyfikaty-files/elm03-big.jpg",
   },
 
   toeic: {
@@ -36,7 +36,7 @@ const certificates: Record<string, Certificate> = {
       Wynik egzaminu TOEIC, opis poziomu C1,
       zdjęcie certyfikatu, zakres kompetencji językowych.
     `,
-    image: "/cert-toeic.jpg",
+    image: "/certyfikaty-files/toeic.jpg",
   },
 
   sep: {
@@ -46,7 +46,7 @@ const certificates: Record<string, Certificate> = {
       Możesz dodać zdjęcie certyfikatu, numer uprawnień,
       zakres prac, datę ważności.
     `,
-    image: "/cert-sep.jpg",
+    image: "/certyfikaty-files/sep.jpg",
   },
 };
 
@@ -58,8 +58,6 @@ export default function CertificatePage({ params }: { params: Promise<{ slug: st
   const cert = certificates[slug];
   if (!cert) return notFound();
 
-  // Jeśli weszliśmy z listy certyfikatów → wracamy tam
-  // Jeśli weszliśmy z głównej → wracamy do sekcji certyfikatów
   const backTarget =
     search.get("from") === "all" ? "/certyfikaty" : "/#certificates";
 

@@ -43,7 +43,7 @@ export default function PlaceholderPage() {
           <h1 className="text-4xl font-bold mb-6">Wkrótce</h1>
 
           <img
-            src="/certyfikaty/placeholder.jpg"
+            src="/certyfikaty-files/placeholder.jpg"
             alt="Placeholder certyfikatu"
             className="w-full rounded-xl shadow-lg cursor-pointer fade-in"
           />

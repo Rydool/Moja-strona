@@ -43,13 +43,13 @@ export default function Elm03Page() {
           <h1 className="text-4xl font-bold mb-6">Certyfikat ELM.03</h1>
 
           <a
-            href="/certyfikaty/elm03.pdf"
+            href="/certyfikaty-files/elm03.pdf"
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src="/certyfikaty/elm03-big.jpg"
+              src="/certyfikaty-files/elm03-big.jpg"
               alt="Certyfikat ELM.03"
               className="w-full rounded-xl shadow-lg cursor-pointer fade-in"
             />

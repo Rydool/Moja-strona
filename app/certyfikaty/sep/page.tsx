@@ -43,13 +43,13 @@ export default function SepPage() {
           <h1 className="text-4xl font-bold mb-6">Certyfikat SEP</h1>
 
           <a
-            href="/certyfikaty/sep.pdf"
+            href="/certyfikaty-files/sep.pdf"
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src="/certyfikaty/sep.jpg"
+              src="/certyfikaty-files/sep.jpg"
               alt="Certyfikat SEP"
               className="w-full rounded-xl shadow-lg cursor-pointer fade-in"
             />
