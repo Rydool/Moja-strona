@@ -1,6 +1,8 @@
+export const dynamic = "error";
+export const runtime = "edge";
+export const revalidate = 0;
 "use client";
 
-export const dynamic = "force-dynamic";
 
 import Navbar from "../../../components/Navbar";
 import { useRouter, useSearchParams } from "next/navigation";
