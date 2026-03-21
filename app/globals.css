@@ -31,21 +31,24 @@ body {
 }
 
 /* -------------------------------------- */
-/*  ANIMACJA FADE-IN BEZ OPACITY          */
-/*  DZIAŁA W 100% PRZYPADKÓW              */
+/*  LEKKA, PŁYNNA ANIMACJA FADE-IN        */
+/*  BEZ BLUR, TYLKO OPACITY + TRANSFORM   */
 /* -------------------------------------- */
 
 .fade-in {
-  animation: fadeIn 0.6s ease-out;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeIn 0.35s ease-out forwards;
+  will-change: opacity, transform;
 }
 
 @keyframes fadeIn {
   from {
-    filter: blur(8px);
-    transform: translateY(20px);
+    opacity: 0;
+    transform: translateY(10px);
   }
   to {
-    filter: blur(0);
+    opacity: 1;
     transform: translateY(0);
   }
 }

@@ -8,10 +8,12 @@ import { motion } from "framer-motion";
 
 export default function Home() {
 
-  // NATYCHMIASTOWY SKOK DO CERTYFIKATÓW
   useEffect(() => {
-    if (window.location.hash === "#certificates") {
-      const el = document.getElementById("certificates");
+    const hash = window.location.hash;
+
+    if (hash === "#certificates" || hash === "#projects" || hash === "#skills") {
+      const id = hash.slice(1);
+      const el = document.getElementById(id);
       if (el) el.scrollIntoView({ behavior: "instant", block: "start" });
     }
   }, []);
@@ -23,12 +25,7 @@ export default function Home() {
       <main className="pt-24 max-w-6xl mx-auto p-4 space-y-24">
 
         {/* O mnie */}
-        <motion.section
-          id="about"
-          className="text-center scroll-mt-24"
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-        >
+        <motion.section id="about" className="text-center scroll-mt-24">
           <h2 className="text-4xl font-bold mb-4 text-gray-800">O mnie</h2>
           <p className="text-lg text-gray-700">
             Jestem studentem automatyki i robotyki. Projektuję i buduję systemy mechatroniczne – od modelu CAD po działający prototyp.
@@ -36,17 +33,12 @@ export default function Home() {
         </motion.section>
 
         {/* Ścieżka zawodowa */}
-        <motion.section
-          id="career"
-          className="scroll-mt-24"
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-        >
+        <motion.section id="career" className="scroll-mt-24">
           <h2 className="text-4xl font-bold mb-6 text-gray-800 text-center">Ścieżka zawodowa</h2>
 
           <div className="space-y-6 text-gray-700 max-w-3xl mx-auto">
 
-            {/* Monter Automatyki 2025 — NAJNOWSZE */}
+            {/* 2025 */}
             <div className="bg-white shadow-md rounded-xl p-6">
               <h3 className="text-2xl font-semibold mb-1">Monter Automatyki — Dec Poland Tekpro</h3>
               <p className="text-sm text-gray-500 mb-3">Lipiec 2025 – Wrzesień 2025 · 3 miesiące</p>
@@ -59,7 +51,7 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Monter Automatyki 2024 */}
+            {/* 2024 */}
             <div className="bg-white shadow-md rounded-xl p-6">
               <h3 className="text-2xl font-semibold mb-1">Monter Automatyki — Dec Poland Tekpro</h3>
               <p className="text-sm text-gray-500 mb-3">Maj 2024 – Wrzesień 2024 · 5 miesięcy</p>
@@ -70,7 +62,7 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Praktyki 2023 (3 miesiące) */}
+            {/* 2023 (3 mies) */}
             <div className="bg-white shadow-md rounded-xl p-6">
               <h3 className="text-2xl font-semibold mb-1">Praktykant — Dec Poland Tekpro</h3>
               <p className="text-sm text-gray-500 mb-3">Czerwiec 2023 – Sierpień 2023 · 3 miesiące</p>
@@ -80,7 +72,7 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Praktyki 2023 (1 miesiąc) */}
+            {/* 2023 (1 mies) */}
             <div className="bg-white shadow-md rounded-xl p-6">
               <h3 className="text-2xl font-semibold mb-1">Praktykant — Dec Poland Tekpro</h3>
               <p className="text-sm text-gray-500 mb-3">Marzec 2023 · 1 miesiąc</p>
@@ -101,50 +93,8 @@ export default function Home() {
           </div>
         </motion.section>
 
-        {/* Projekty */}
-        <section id="projects" className="scroll-mt-24">
-          <h2 className="text-4xl font-bold mb-8 text-gray-800">Projekty</h2>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            <ProjectCard
-              title="Ramię robotyczne"
-              description="Samodzielnie zaprojektowane i wykonane ramię robotyczne w technologii druku 3D."
-              image="/robot.jpg"
-              link="/portfolio/ramie-robotyczne"
-            />
-
-            <ProjectCard
-              title="Frezarka CNC"
-              description="Własnoręcznie zbudowana frezarka wraz z elektroniką sterującą."
-              image="/frezarka.jpg"
-              link="/portfolio/cnc"
-            />
-
-            <ProjectCard
-              title="Przekładnia cykloidalna"
-              description="Przekładnia zastosowana w robocie – projekt i konstrukcja własna."
-              image="/przekladnia.jpg"
-              link="/portfolio/przekladnia-cykloidalna"
-            />
-          </div>
-
-          <div className="text-center mt-10">
-            <a
-              href="/portfolio"
-              className="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition"
-            >
-              Zobacz pełne portfolio
-            </a>
-          </div>
-        </section>
-
-        {/* Umiejętności */}
-        <motion.section
-          id="skills"
-          className="scroll-mt-24"
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-        >
+        {/* 🔥 UMIEJĘTNOŚCI — TERAZ NAD PROJEKTAMI */}
+        <motion.section id="skills" className="scroll-mt-24">
           <h2 className="text-4xl font-bold mb-8 text-gray-800 text-center">Umiejętności</h2>
 
           <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
@@ -195,6 +145,39 @@ export default function Home() {
           </div>
         </motion.section>
 
+        {/* 🔥 PROJEKTY — TERAZ POD UMIEJĘTNOŚCIAMI */}
+        <section id="projects" className="scroll-mt-24">
+          <h2 className="text-4xl font-bold mb-8 text-gray-800">Projekty</h2>
+
+          <div className="grid md:grid-cols-2 gap-8">
+
+            {/* TYLKO 2 PIERWSZE PROJEKTY */}
+            <ProjectCard
+              title="Ramię robotyczne"
+              description="Samodzielnie zaprojektowane i wykonane ramię robotyczne w technologii druku 3D."
+              image="/robot.jpg"
+              link="/portfolio/ramie-robotyczne"
+            />
+
+            <ProjectCard
+              title="Frezarka CNC"
+              description="Własnoręcznie zbudowana frezarka wraz z elektroniką sterującą."
+              image="/frezarka.jpg"
+              link="/portfolio/cnc"
+            />
+
+          </div>
+
+          <div className="text-center mt-10">
+            <a
+              href="/portfolio"
+              className="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition"
+            >
+              Zobacz pełne portfolio
+            </a>
+          </div>
+        </section>
+
         {/* Certyfikaty */}
         <section id="certificates" className="scroll-mt-24">
           <h2 className="text-4xl font-bold mb-8 text-gray-800">Certyfikaty</h2>
@@ -215,52 +198,25 @@ export default function Home() {
               image="/certyfikaty/elm03-big.jpg"
             />
 
-            <CertificateCard
-              title="SEP"
-              description="Uprawnienia elektryczne"
-              link="/certyfikaty/sep"
-              image="/certyfikaty/sep.jpg"
-            />
+          </div>
 
-            <CertificateCard
-              title="TOEIC C1"
-              description="Zaawansowana znajomość języka angielskiego"
-              link="/certyfikaty/toeic"
-              image="/certyfikaty/toeic.jpg"
-            />
-
-            <CertificateCard
-              title="Służba Informacyjna"
-              description="Zaświadczenie o ukończeniu kursu"
-              link="/certyfikaty/sinf"
-              image="/certyfikaty/sinf.jpg"
-            />
-
-            <CertificateCard
-              title="Wkrótce"
-              description="Miejsce na przyszły certyfikat"
-              link="/certyfikaty/placeholder"
-              image="/certyfikaty/placeholder.jpg"
-            />
-
+          <div className="text-center mt-10">
+            <a
+              href="/certyfikaty"
+              className="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition"
+            >
+              Zobacz wszystkie certyfikaty
+            </a>
           </div>
         </section>
 
         {/* Kontakt */}
-        <motion.section
-          id="contact"
-          className="text-center scroll-mt-24"
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-        >
+        <motion.section id="contact" className="text-center scroll-mt-24">
           <h2 className="text-4xl font-bold mb-4 text-gray-800">Kontakt</h2>
 
           <p className="mb-2 text-gray-700">
             Email:
-            <a
-              href="mailto:kacper.zboch1@gmail.com"
-              className="text-blue-600 hover:underline ml-1"
-            >
+            <a href="mailto:kacper.zboch1@gmail.com" className="text-blue-600 hover:underline ml-1">
               kacper.zboch1@gmail.com
             </a>
           </p>

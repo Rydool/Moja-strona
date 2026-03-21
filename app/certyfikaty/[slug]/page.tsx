@@ -1,5 +1,8 @@
+"use client";
+
 import Navbar from "../../../components/Navbar";
-import { notFound } from "next/navigation";
+import { notFound, useRouter, useSearchParams } from "next/navigation";
+import { use } from "react";
 
 type Certificate = {
   title: string;
@@ -47,17 +50,37 @@ const certificates: Record<string, Certificate> = {
   },
 };
 
-export default async function CertificatePage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default function CertificatePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = use(params);
+  const router = useRouter();
+  const search = useSearchParams();
 
   const cert = certificates[slug];
   if (!cert) return notFound();
+
+  // Jeśli weszliśmy z listy certyfikatów → wracamy tam
+  // Jeśli weszliśmy z głównej → wracamy do sekcji certyfikatów
+  const backTarget =
+    search.get("from") === "all" ? "/certyfikaty" : "/#certificates";
+
+  const goBack = () => {
+    router.push(backTarget);
+  };
 
   return (
     <>
       <Navbar />
 
+      {/* X */}
+      <button
+        onClick={goBack}
+        className="fixed top-20 right-6 z-[9999] text-4xl font-bold text-gray-700 hover:text-black"
+      >
+        ×
+      </button>
+
       <main className="pt-24 max-w-4xl mx-auto p-4 space-y-8">
+
         <h1 className="text-4xl font-bold">{cert.title}</h1>
 
         <p className="text-gray-700 whitespace-pre-line">

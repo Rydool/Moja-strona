@@ -1,53 +1,65 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import Navbar from "../../../components/Navbar";
+import { useRouter, useSearchParams } from "next/navigation";
 
-export default function Page() {
+export default function ToeicPage() {
   const router = useRouter();
+  const params = useSearchParams();
+
+  const backTarget =
+    params.get("from") === "all" ? "/certyfikaty" : "/#certificates";
 
   const goBackInstant = () => {
-    router.push("/#certificates", { scroll: false });
+    router.push(backTarget, { scroll: false });
+
     setTimeout(() => {
-      const el = document.getElementById("certificates");
-      if (el) el.scrollIntoView({ behavior: "instant", block: "start" });
+      if (backTarget === "/#certificates") {
+        const el = document.getElementById("certificates");
+        if (el) el.scrollIntoView({ behavior: "instant", block: "start" });
+      }
     }, 10);
   };
 
   return (
-    <div className="min-h-screen pt-24 p-4 bg-white" onClick={goBackInstant}>
-      <button
-        onClick={(e) => {
-          e.stopPropagation();
-          goBackInstant();
-        }}
-        className="fixed top-6 right-6 text-3xl font-bold text-gray-600 hover:text-black"
-      >
-        ×
-      </button>
+    <>
+      <Navbar />
 
-      <main
-        className="max-w-3xl mx-auto text-center"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <h1 className="text-4xl font-bold mb-6">Certyfikat TOEIC</h1>
+      <div className="min-h-screen pt-24 p-4 bg-white" onClick={goBackInstant}>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            goBackInstant();
+          }}
+          className="fixed top-6 right-6 text-3xl font-bold text-gray-600 hover:text-black"
+        >
+          ×
+        </button>
 
-        <a
-          href="/certyfikaty/toeic.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
+        <main
+          className="max-w-3xl mx-auto text-center"
           onClick={(e) => e.stopPropagation()}
         >
-          <img
-            src="/certyfikaty/toeic.jpg"
-            alt="Certyfikat TOEIC"
-            className="w-full rounded-xl shadow-lg cursor-pointer fade-in"
-          />
-        </a>
+          <h1 className="text-4xl font-bold mb-6">Certyfikat TOEIC C1</h1>
 
-        <p className="mt-4 text-gray-600">
-          Kliknij certyfikat, aby otworzyć PDF. Kliknij poza nim, aby wrócić.
-        </p>
-      </main>
-    </div>
+          <a
+            href="/certyfikaty/toeic.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src="/certyfikaty/toeic.jpg"
+              alt="Certyfikat TOEIC"
+              className="w-full rounded-xl shadow-lg cursor-pointer fade-in"
+            />
+          </a>
+
+          <p className="mt-4 text-gray-600">
+            Kliknij certyfikat, aby otworzyć PDF. Kliknij poza nim, aby wrócić.
+          </p>
+        </main>
+      </div>
+    </>
   );
 }
