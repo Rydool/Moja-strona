@@ -1,7 +1,7 @@
+"use client";
 export const dynamic = "error";
 export const runtime = "edge";
 export const revalidate = 0;
-"use client";
 
 
 import Navbar from "../../../components/Navbar";
