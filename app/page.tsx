@@ -15,7 +15,7 @@ export default function Home() {
         {/* O mnie */}
         <motion.section
           id="about"
-          className="text-center"
+          className="text-center scroll-mt-24"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -28,41 +28,78 @@ export default function Home() {
         </motion.section>
 
         {/* Projekty */}
-        <section id="projects">
+        <section id="projects" className="scroll-mt-24">
           <h2 className="text-4xl font-bold mb-8 text-gray-800">Projekty</h2>
+
           <div className="grid md:grid-cols-2 gap-8">
             <ProjectCard
               title="Ramię robotyczne"
               description="Samodzielnie zaprojektowane i wykonane ramię robotyczne w technologii druku 3D."
               image="/robot.jpg"
+              link="/portfolio/ramie-robotyczne"
             />
+
             <ProjectCard
               title="Frezarka CNC"
               description="Własnoręcznie zbudowana frezarka wraz z elektroniką sterującą."
               image="/frezarka.jpg"
+              link="/portfolio/cnc"
             />
+
             <ProjectCard
               title="Przekładnia cykloidalna"
               description="Przekładnia zastosowana w robocie – projekt i konstrukcja własna."
+              image="/przekladnia.jpg"
+              link="/portfolio/przekladnia-cykloidalna"
             />
+          </div>
+
+          {/* Przycisk Portfolio */}
+          <div className="text-center mt-10">
+            <a
+              href="/portfolio"
+              className="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition"
+            >
+              Zobacz pełne portfolio
+            </a>
           </div>
         </section>
 
         {/* Certyfikaty */}
-        <section id="certificates">
+        <section id="certificates" className="scroll-mt-24">
           <h2 className="text-4xl font-bold mb-8 text-gray-800">Certyfikaty</h2>
+
           <div className="grid md:grid-cols-2 gap-8">
-            <CertificateCard title="ELM.06" description="Montaż i konserwacja instalacji elektrycznych" />
-            <CertificateCard title="ELM.03" description="Obsługa układów automatyki przemysłowej" />
-            <CertificateCard title="TOEIC C1" description="Zaawansowana znajomość języka angielskiego" />
-            <CertificateCard title="SEP" description="Uprawnienia do pracy z urządzeniami elektrycznymi" />
+            <CertificateCard
+              title="ELM.06"
+              description="Montaż i konserwacja instalacji elektrycznych"
+              link="/certyfikaty/elm06"
+            />
+
+            <CertificateCard
+              title="ELM.03"
+              description="Obsługa układów automatyki przemysłowej"
+              link="/certyfikaty/elm03"
+            />
+
+            <CertificateCard
+              title="TOEIC C1"
+              description="Zaawansowana znajomość języka angielskiego"
+              link="/certyfikaty/toeic"
+            />
+
+            <CertificateCard
+              title="SEP"
+              description="Uprawnienia do pracy z urządzeniami elektrycznymi"
+              link="/certyfikaty/sep"
+            />
           </div>
         </section>
 
         {/* Kontakt */}
         <motion.section
           id="contact"
-          className="text-center"
+          className="text-center scroll-mt-24"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -70,7 +107,10 @@ export default function Home() {
         >
           <h2 className="text-4xl font-bold mb-4 text-gray-800">Kontakt</h2>
           <p className="mb-4 text-gray-700">Email: kacper@example.com</p>
-          <a href="mailto:kacper@example.com" className="bg-blue-500 text-white px-6 py-3 rounded hover:bg-blue-600 transition">
+          <a
+            href="mailto:kacper@example.com"
+            className="bg-blue-500 text-white px-6 py-3 rounded hover:bg-blue-600 transition"
+          >
             Napisz do mnie
           </a>
         </motion.section>
