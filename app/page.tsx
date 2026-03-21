@@ -11,7 +11,12 @@ export default function Home() {
   useEffect(() => {
     const hash = window.location.hash;
 
-    if (hash === "#certificates" || hash === "#projects" || hash === "#skills") {
+    if (
+      hash === "#certificates" ||
+      hash === "#projects" ||
+      hash === "#skills" ||
+      hash === "#contact"
+    ) {
       const id = hash.slice(1);
       const el = document.getElementById(id);
       if (el) el.scrollIntoView({ behavior: "instant", block: "start" });
@@ -25,11 +30,53 @@ export default function Home() {
       <main className="pt-24 max-w-6xl mx-auto p-4 space-y-24">
 
         {/* O mnie */}
-        <motion.section id="about" className="text-center scroll-mt-24">
-          <h2 className="text-4xl font-bold mb-4 text-gray-800">O mnie</h2>
-          <p className="text-lg text-gray-700">
-            Jestem studentem automatyki i robotyki. Projektuję i buduję systemy mechatroniczne – od modelu CAD po działający prototyp.
-          </p>
+        <motion.section
+          id="about"
+          className="scroll-mt-24 max-w-5xl mx-auto"
+        >
+          <h2 className="text-4xl font-bold mb-10 text-gray-800 text-center">
+            O mnie
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-10 items-center">
+
+            {/* Zdjęcie prostokątne z gradientem */}
+            <div className="flex justify-center">
+              <div className="relative w-full max-w-sm h-96 rounded-xl overflow-hidden shadow-lg">
+                <img
+                  src="/me.jpg"
+                  alt="Kacper Zboch"
+                  className="w-full h-full object-cover"
+                />
+
+                {/* Subtelny gradient */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-black/10 to-transparent pointer-events-none"></div>
+              </div>
+            </div>
+
+            {/* Opis */}
+            <div className="text-gray-700 text-lg leading-relaxed">
+              <p className="mb-4">
+                Jestem studentem <strong>2. roku (4. semestru)</strong> Automatyki i Robotyki
+                na Politechnice Rzeszowskiej. Od kilku lat rozwijam się w kierunku
+                mechatroniki, automatyki przemysłowej oraz projektowania systemów sterowania.
+              </p>
+
+              <p className="mb-4">
+                Projektuję i buduję urządzenia mechatroniczne — od koncepcji i modelu CAD,
+                przez dobór komponentów, aż po wykonanie prototypu i testy funkcjonalne.
+                Interesuje mnie praktyczne łączenie mechaniki, elektroniki i programowania.
+              </p>
+
+              <p>
+                Doświadczenie zdobywam zarówno w pracy zawodowej, jak i w projektach
+                realizowanych samodzielnie. Lubię tworzyć rozwiązania, które realnie działają —
+                niezależnie od tego, czy jest to ramię robotyczne, frezarka CNC, czy moduł
+                automatyki wykorzystywany w zawodach robotycznych.
+              </p>
+            </div>
+
+          </div>
         </motion.section>
 
         {/* Ścieżka zawodowa */}
@@ -87,6 +134,35 @@ export default function Home() {
               <p className="text-sm text-gray-500 mb-3">Listopad 2021 · 1 miesiąc</p>
               <p>
                 Montaż elektryki w szafach sterowniczych oraz prace magazynowe.
+              </p>
+            </div>
+
+          </div>
+        </motion.section>
+
+        {/* EDUKACJA */}
+        <motion.section id="education" className="scroll-mt-24">
+          <h2 className="text-4xl font-bold mb-6 text-gray-800 text-center">Edukacja</h2>
+
+          <div className="space-y-6 text-gray-700 max-w-3xl mx-auto">
+
+            {/* Politechnika Rzeszowska */}
+            <div className="bg-card shadow-md rounded-xl p-6">
+              <h3 className="text-2xl font-semibold mb-1">Rzeszow University of Technology</h3>
+              <p className="text-sm text-gray-500 mb-3">Automatyka i Robotyka · Październik 2024 – Aktualnie</p>
+              <p>
+                Studia inżynierskie na kierunku Automatyka i Robotyka, obejmujące zagadnienia z zakresu
+                robotyki, mechatroniki, systemów sterowania oraz projektowania układów automatyki.
+              </p>
+            </div>
+
+            {/* Technikum */}
+            <div className="bg-card shadow-md rounded-xl p-6">
+              <h3 className="text-2xl font-semibold mb-1">Zespół Szkół im. prof. Janusza Groszkowskiego</h3>
+              <p className="text-sm text-gray-500 mb-3">Technik Mechatronik · Wrzesień 2019 – Maj 2024</p>
+              <p>
+                Nauka w technikum mechatronicznym, obejmująca podstawy automatyki, elektroniki,
+                pneumatyki, mechaniki oraz projektowania systemów mechatronicznych.
               </p>
             </div>
 
@@ -209,31 +285,60 @@ export default function Home() {
           </div>
         </section>
 
-        {/* KONTAKT */}
-        <motion.section id="contact" className="text-center scroll-mt-24">
-          <h2 className="text-4xl font-bold mb-4 text-gray-800">Kontakt</h2>
+      </main>
 
-          <p className="mb-2 text-gray-700">
-            Email:
-            <a href="mailto:kacper.zboch1@gmail.com" className="text-blue-600 hover:underline ml-1">
+      {/* STOPKA — motion.section na samym dole */}
+      <motion.section
+        id="contact"
+        className="bg-white border-t py-10 mt-20 scroll-mt-24"
+      >
+        <div className="max-w-6xl mx-auto px-4 flex flex-col items-center space-y-5">
+
+          {/* Ikona LinkedIn */}
+          <a
+            href="https://www.linkedin.com/in/kacperzboch/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:opacity-80 transition"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              className="text-gray-800"
+            >
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 
+              2.761 2.239 5 5 5h14c2.762 0 5-2.239 
+              5-5v-14c0-2.761-2.238-5-5-5zm-11 
+              19h-3v-11h3v11zm-1.5-12.268c-.966 
+              0-1.75-.79-1.75-1.764s.784-1.764 
+              1.75-1.764 1.75.79 1.75 
+              1.764-.783 1.764-1.75 
+              1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 
+              0v5.604h-3v-11h3v1.765c1.396-2.586 
+              7-2.777 7 2.476v6.759z"/>
+            </svg>
+          </a>
+
+          {/* Email */}
+          <p className="text-gray-700 text-lg">
+            <span className="font-medium">Email:</span>
+            <a
+              href="mailto:kacper.zboch1@gmail.com"
+              className="ml-2 text-gray-900 hover:text-gray-600 transition"
+            >
               kacper.zboch1@gmail.com
             </a>
           </p>
 
-          <p className="mb-6 text-gray-700">
-            LinkedIn:
-            <a
-              href="https://www.linkedin.com/in/kacperzboch/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 hover:underline ml-1"
-            >
-              linkedin.com/in/kacperzboch
-            </a>
+          {/* Copyright */}
+          <p className="text-gray-500 text-sm">
+            © {new Date().getFullYear()} Kacper Zboch — Portfolio
           </p>
-        </motion.section>
-
-      </main>
+        </div>
+      </motion.section>
     </>
   );
 }

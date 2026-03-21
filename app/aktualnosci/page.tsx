@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Navbar from "../../components/Navbar";
 import { posts as rawPosts, NewsPost } from "../../data/posts";
+import VideoPlayer from "../../components/videoplayer";
 
 /* ----------------------------- */
 /*   CUSTOM DROPDOWN SORTOWANIA  */
@@ -69,7 +70,6 @@ function SortDropdown({
 
 export default function AktualnosciPage() {
   const [activeId, setActiveId] = useState<number | null>(null);
-  const [openPost, setOpenPost] = useState<NewsPost | null>(null);
 
   const [sortMode, setSortMode] = useState<"newest" | "oldest">("newest");
 
@@ -97,13 +97,6 @@ export default function AktualnosciPage() {
 
     return () => observer.disconnect();
   }, [posts]);
-
-  useEffect(() => {
-    document.body.style.overflow = openPost ? "hidden" : "auto";
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [openPost]);
 
   return (
     <>
@@ -154,38 +147,12 @@ export default function AktualnosciPage() {
           </div>
 
           {posts.map((post) => (
-            <div
-              key={post.id}
-              onClick={() => setOpenPost(post)}
-              className="w-full text-left cursor-pointer"
-            >
-              <NewsArticle post={post} preview />
+            <div key={post.id} className="w-full text-left">
+              <NewsArticle post={post} />
             </div>
           ))}
         </div>
       </main>
-
-      {/* MODAL POWIĘKSZONEGO POSTA */}
-      {openPost && (
-        <div
-          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-50 flex justify-center items-center p-4"
-          onClick={() => setOpenPost(null)}
-        >
-          <div
-            className="max-w-4xl w-full max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setOpenPost(null)}
-              className="absolute top-6 right-8 text-4xl font-bold text-white drop-shadow-lg hover:text-gray-200 z-50"
-            >
-              ×
-            </button>
-
-            <NewsArticle post={openPost} />
-          </div>
-        </div>
-      )}
     </>
   );
 }
@@ -194,13 +161,11 @@ export default function AktualnosciPage() {
 /*   KOMPONENT POJEDYNCZEGO POSTA */
 /* ----------------------------- */
 
-function NewsArticle({ post, preview }: { post: NewsPost; preview?: boolean }) {
+function NewsArticle({ post }: { post: NewsPost }) {
   return (
     <article
       id={String(post.id)}
-      className={`bg-white shadow-md rounded-xl p-8 space-y-4 border border-gray-200 ${
-        preview ? "cursor-pointer hover:shadow-lg transition" : "scroll-mt-24"
-      } max-w-4xl mx-auto`}
+      className="bg-white shadow-md rounded-xl p-8 space-y-4 border border-gray-200 scroll-mt-24 max-w-4xl mx-auto"
     >
       <h2 className="text-3xl font-bold text-gray-800 text-center">
         {post.title}
@@ -210,23 +175,18 @@ function NewsArticle({ post, preview }: { post: NewsPost; preview?: boolean }) {
         {new Date(post.date).toLocaleDateString("pl-PL")}
       </p>
 
-      {/* 🔥 TREŚĆ RENDEROWANA JAKO HTML (LINKI DZIAŁAJĄ) */}
       <div
         className="text-gray-700 leading-relaxed text-center whitespace-pre-line"
         dangerouslySetInnerHTML={{ __html: post.content }}
       />
 
       {post.images && post.images.length > 0 && (
-        <ImageGallery images={post.images} preview={preview} />
+        <ImageGallery images={post.images} />
       )}
 
       {post.video && (
         <div className="mt-4">
-          <iframe
-            className="w-full aspect-video rounded-lg shadow"
-            src={post.video}
-            allowFullScreen
-          />
+          <VideoPlayer url={post.video} />
         </div>
       )}
     </article>
@@ -237,13 +197,7 @@ function NewsArticle({ post, preview }: { post: NewsPost; preview?: boolean }) {
 /*   GALERIA ZDJĘĆ (SLIDER)      */
 /* ----------------------------- */
 
-function ImageGallery({
-  images,
-  preview,
-}: {
-  images: string[];
-  preview?: boolean;
-}) {
+function ImageGallery({ images }: { images: string[] }) {
   const [index, setIndex] = useState(0);
 
   const prev = () => setIndex((i) => (i === 0 ? images.length - 1 : i - 1));
@@ -254,29 +208,24 @@ function ImageGallery({
 
       <img
         src={images[index]}
-        className={`rounded-lg shadow w-full mx-auto ${
-          preview ? "" : "max-h-[80vh] object-contain"
-        }`}
+        className="rounded-lg shadow w-full mx-auto max-h-[80vh] object-contain"
         alt="Galeria zdjęć"
       />
 
-      {!preview && (
-        <>
-          <button
-            onClick={prev}
-            className="absolute top-1/2 left-2 -translate-y-1/2 bg-white/80 hover:bg-white text-black px-3 py-1 rounded-full shadow"
-          >
-            ‹
-          </button>
+      {/* STRZAŁKI ZAWSZE WIDOCZNE */}
+      <button
+        onClick={prev}
+        className="absolute top-1/2 left-2 -translate-y-1/2 bg-white/80 hover:bg-white text-black px-3 py-1 rounded-full shadow"
+      >
+        ‹
+      </button>
 
-          <button
-            onClick={next}
-            className="absolute top-1/2 right-2 -translate-y-1/2 bg-white/80 hover:bg-white text-black px-3 py-1 rounded-full shadow"
-          >
-            ›
-          </button>
-        </>
-      )}
+      <button
+        onClick={next}
+        className="absolute top-1/2 right-2 -translate-y-1/2 bg-white/80 hover:bg-white text-black px-3 py-1 rounded-full shadow"
+      >
+        ›
+      </button>
 
       <div className="flex justify-center gap-2 mt-2">
         {images.map((_, i) => (

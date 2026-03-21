@@ -14,9 +14,11 @@ export default function Navbar() {
           Kacper Zboch
         </Link>
 
+        {/* DESKTOP */}
         <div className="absolute left-1/2 -translate-x-1/2 hidden md:flex space-x-6 whitespace-nowrap">
           <Link href="/#about" className="hover:text-blue-500">O mnie</Link>
           <Link href="/#career" className="hover:text-blue-500">Ścieżka zawodowa</Link>
+          <Link href="/#education" className="hover:text-blue-500">Edukacja</Link>
           <Link href="/#skills" className="hover:text-blue-500">Umiejętności</Link>
           <Link href="/#projects" className="hover:text-blue-500">Projekty</Link>
           <Link href="/#certificates" className="hover:text-blue-500">Certyfikaty</Link>
@@ -24,6 +26,7 @@ export default function Navbar() {
           <Link href="/#contact" className="hover:text-blue-500">Kontakt</Link>
         </div>
 
+        {/* MOBILE BUTTON */}
         <button
           className="md:hidden absolute right-4 text-2xl"
           onClick={() => setOpen(!open)}
@@ -31,10 +34,12 @@ export default function Navbar() {
           ☰
         </button>
 
+        {/* MOBILE MENU */}
         {open && (
           <div className="absolute top-full left-0 w-full bg-card shadow-md flex flex-col items-center py-4 space-y-4 md:hidden">
             <Link href="/#about" onClick={() => setOpen(false)}>O mnie</Link>
             <Link href="/#career" onClick={() => setOpen(false)}>Ścieżka zawodowa</Link>
+            <Link href="/#education" onClick={() => setOpen(false)}>Edukacja</Link>
             <Link href="/#skills" onClick={() => setOpen(false)}>Umiejętności</Link>
             <Link href="/#projects" onClick={() => setOpen(false)}>Projekty</Link>
             <Link href="/#certificates" onClick={() => setOpen(false)}>Certyfikaty</Link>
