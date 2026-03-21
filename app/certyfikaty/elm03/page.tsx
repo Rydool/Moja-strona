@@ -1,7 +1,10 @@
 "use client";
 
+export const dynamic = "force-dynamic";
+
 import Navbar from "../../../components/Navbar";
 import { useRouter, useSearchParams } from "next/navigation";
+
 
 export default function Elm03Page() {
   const router = useRouter();
