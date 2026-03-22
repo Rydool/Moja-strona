@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kacper Zboch – Portfolio",
+  title: "Kacper Zboch ",
   description: "Moja wizytówka",
 };
 
