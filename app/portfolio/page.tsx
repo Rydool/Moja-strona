@@ -34,7 +34,7 @@ export default function PortfolioPage() {
           <ProjectCard
             title="Ramię robotyczne"
             description="Samodzielnie zaprojektowane i wykonane ramię robotyczne w technologii druku 3D."
-            image="/robot.jpg"
+            image="/robot.png"
             link="/portfolio/ramie-robotyczne?from=portfolio"
           />
 
