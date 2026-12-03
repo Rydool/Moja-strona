@@ -426,7 +426,7 @@ export const projects: Project[] = [
           {
             src: `${KEY}/generator.webp`,
             alt: "Generator Keychain3D: rozmowa z agentem AI po lewej, model 3D kota z napisem meow i wymiarami w milimetrach po prawej",
-            caption: "Generator: rozmowa z agentem po lewej, model 3D z wymiarami w milimetrach po prawej. Opis: „Kotek z wyszczególnionymi szczegółami i napisem meow”, potem poprawka: „Dodaj ogon”.",
+            caption: "Generator. Po lewej rozmowa z agentem AI: opis breloka („Kotek z wyszczególnionymi szczegółami i napisem meow”) i poprawka („Dodaj ogon”). Po prawej model 3D z liniałami w milimetrach (tu 43,2 × 64,0 × 3,2 mm) oraz przyciski „Pobierz STL” i „Wyślij do druku”.",
             width: 2000,
             height: 1054,
             wide: true,
@@ -466,14 +466,14 @@ export const projects: Project[] = [
           {
             src: `${KEY}/wersja-1.webp`,
             alt: "Archiwum Keychain3D: wersja 1 breloka, kotek z napisem meow bez ogona",
-            caption: "Wersja 1: kotek z napisem meow, historia rozmowy po prawej.",
+            caption: "Archiwum, wersja 1: pierwszy model z opisu. Starszą wersję oznacza komunikat nad podglądem, a po prawej widać historię rozmowy z datami.",
             width: 1284,
             height: 1000,
           },
           {
             src: `${KEY}/wersja-2.webp`,
             alt: "Archiwum Keychain3D: wersja 2 breloka, kotek z napisem meow i dodanym ogonem",
-            caption: "Wersja 2 po poleceniu „Dodaj ogon”. Każdą wersję można otworzyć z archiwum.",
+            caption: "Archiwum, wersja 2 (aktualna): model po poleceniu „Dodaj ogon”. Między wersjami przełączasz się przyciskami nad podglądem, a „Edytuj” wraca do rozmowy.",
             width: 1189,
             height: 956,
           },
