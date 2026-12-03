@@ -102,7 +102,8 @@ export default async function ProjectPage({
       {/* OKŁADKA */}
       {!project.viewer3d && (
       <div className="mx-auto mt-12 max-w-[1480px] px-5">
-        <div className={`relative aspect-[16/9] overflow-hidden rounded-2xl border border-line ${project.cover ? "bg-black" : "bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef0f3_55%,#dfe3e8_100%)]"}`}>
+        <div className={`relative aspect-[16/9] overflow-hidden rounded-2xl border border-line ${project.cover ? "bg-black" : "bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef0f3_55%,#dfe3e8_100%)]"}`}
+        style={project.cover?.bg ? { background: project.cover.bg } : undefined}>
           {project.cover ? (
             <Image
               src={project.cover.src}

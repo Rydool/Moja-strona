@@ -165,7 +165,8 @@ export default function Home() {
             href={`/portfolio/${flagship.slug}`}
             className="group mt-10 grid overflow-hidden rounded-2xl border border-line bg-background transition-all hover:border-slate-300 hover:shadow-lg hover:shadow-slate-200/60 md:grid-cols-2"
           >
-            <div className={`relative aspect-square md:aspect-auto md:min-h-[460px] ${flagship.cover ? "bg-black" : "bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef0f3_55%,#dfe3e8_100%)]"}`}>
+            <div className={`relative aspect-square md:aspect-auto md:min-h-[460px] ${flagship.cover ? "bg-black" : "bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef0f3_55%,#dfe3e8_100%)]"}`}
+        style={flagship.cover?.bg ? { background: flagship.cover.bg } : undefined}>
               {flagship.cover && (
                 <Image
                   src={flagship.cover.src}

@@ -13,6 +13,8 @@ export type GalleryImage = {
   src: string;
   alt: string;
   caption?: string;
+  /** Kolor tła ramki okładki (gdy grafika ma własne, jasne tło). */
+  bg?: string;
   /** Zdjęcie: szerokie (cała szerokość siatki); okładka: wypełnia ramkę bez marginesów. */
   wide?: boolean;
   href?: string;
@@ -272,10 +274,31 @@ export const projects: Project[] = [
   {
     slug: "cnc",
     title: "Frezarka CNC",
-    summary: "Własnoręcznie zbudowana frezarka wraz z elektroniką sterującą.",
+    summary: "Własnoręcznie zbudowana frezarka portalowa z elektroniką sterującą.",
+    cover: {
+      src: "/projekty/cnc/cover.webp",
+      alt: "Render frezarki CNC: portal na prowadnicach, trzy silniki krokowe i wrzeciono",
+      width: 1131,
+      height: 976,
+      bg: "#b2b2b2",
+    },
     tags: ["CNC", "Mechanika", "Elektronika"],
     featured: true,
-    pending: true,
+    sections: [
+      {
+        title: "O projekcie",
+        icon: "info",
+        paragraphs: [
+          "Frezarka CNC to maszyna, która według programu przesuwa narzędzie w trzech osiach i wycina kształty w materiale. Ta jest własnej konstrukcji: zbudowałem ją od podstaw razem z elektroniką sterującą.",
+          "Konstrukcja portalowa: ruchomy portal z wrzecionem jedzie po prowadnicach wzdłuż stołu.",
+        ],
+        bullets: [
+          "Trzy osie (X, Y, Z), każda napędzana silnikiem krokowym.",
+          "Stalowe, szlifowane prowadnice okrągłe i ruchomy portal z wrzecionem.",
+          "Płyta bazowa z siatką otworów i zaznaczonym polem roboczym.",
+        ],
+      },
+    ],
   },
   {
     slug: "przekladnia-cykloidalna",
@@ -336,7 +359,7 @@ export const projects: Project[] = [
         title: "Budowa",
         icon: "tool",
         paragraphs: [
-          "Wewnątrz: pierścień stalowych prętów i tarcze cykloidalne, które toczą się po nim i redukują obroty. Przekroje poniżej pokazują układ części w obudowie.",
+          "Wewnątrz: pierścień stalowych prętów i tarcze cykloidalne, które toczą się po nim i redukują obroty. Przekrój poniżej pokazuje układ części w obudowie.",
         ],
         figures: [
           {
@@ -353,13 +376,6 @@ export const projects: Project[] = [
             caption: "Przekrój przekładni; kolory oznaczają poszczególne części.",
             width: 937,
             height: 401,
-          },
-          {
-            src: `${GEAR}/przekroj-2.webp`,
-            alt: "Przekrój przekładni cykloidalnej, wariant drugi",
-            caption: "Drugi przekrój, w innym układzie kolorów.",
-            width: 1640,
-            height: 636,
           },
         ],
       },
