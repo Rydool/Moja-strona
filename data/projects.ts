@@ -424,11 +424,11 @@ export const projects: Project[] = [
         ],
         figures: [
           {
-            src: `${KEY}/kot.webp`,
-            alt: "Model 3D zawieszki w kształcie kota z napisem Mruczek, wygenerowany w Keychain3D",
-            caption: "Przykład z generatora: zawieszka w kształcie kota z uszami, wąsami, otworem na kółko i napisem. Opis: „zawieszka w kształcie siedzącego kota z napisem Mruczek na podstawce”.",
-            width: 1160,
-            height: 640,
+            src: `${KEY}/generator.webp`,
+            alt: "Generator Keychain3D: rozmowa z agentem AI po lewej, model 3D kota z napisem meow i wymiarami w milimetrach po prawej",
+            caption: "Generator: rozmowa z agentem po lewej, model 3D z wymiarami w milimetrach po prawej. Opis: „Kotek z wyszczególnionymi szczegółami i napisem meow”, potem poprawka: „Dodaj ogon”.",
+            width: 2000,
+            height: 1054,
             wide: true,
           },
         ],
@@ -461,6 +461,22 @@ export const projects: Project[] = [
         paragraphs: [
           "Zalogowany użytkownik ma archiwum projektów z miniaturami. Każdy brelok zachowuje historię rozmowy i kolejne wersje modelu, do których można wrócić, pobrać STL albo kontynuować edycję.",
           "Korzystanie z agenta AI jest ograniczone limitem tokenów przypisanym do konta.",
+        ],
+        figures: [
+          {
+            src: `${KEY}/wersja-1.webp`,
+            alt: "Archiwum Keychain3D: wersja 1 breloka, kotek z napisem meow bez ogona",
+            caption: "Wersja 1: kotek z napisem meow, historia rozmowy po prawej.",
+            width: 1284,
+            height: 1000,
+          },
+          {
+            src: `${KEY}/wersja-2.webp`,
+            alt: "Archiwum Keychain3D: wersja 2 breloka, kotek z napisem meow i dodanym ogonem",
+            caption: "Wersja 2 po poleceniu „Dodaj ogon”. Każdą wersję można otworzyć z archiwum.",
+            width: 1189,
+            height: 956,
+          },
         ],
       },
       {
