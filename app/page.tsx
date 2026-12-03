@@ -79,7 +79,7 @@ export default function Home() {
           <SectionHeading eyebrow="O mnie" title="Mechanika, elektronika i kod w jednym" className="mb-0" />
           <div className="space-y-5 text-lg leading-relaxed text-muted">
             <p>
-              Jestem studentem <strong className="text-foreground">2. roku (4. semestru)</strong>{" "}
+              Jestem studentem <strong className="text-foreground">3. roku (5. semestru)</strong>{" "}
               Automatyki i Robotyki na Politechnice Rzeszowskiej. Od kilku lat rozwijam się w
               kierunku mechatroniki, automatyki przemysłowej oraz projektowania systemów
               sterowania.
