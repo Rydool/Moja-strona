@@ -2,7 +2,8 @@ export type Certificate = {
   slug: string;
   title: string;
   description: string;
-  image: string;
+  /** Skan dokumentu; brak = karta bez grafiki. */
+  image?: string;
   pdf?: string;
   /** Wyróżnione certyfikaty pokazują się na stronie głównej. */
   featured?: boolean;
@@ -31,28 +32,24 @@ export const certificates: Certificate[] = [
     slug: "sep",
     title: "SEP",
     description: "Uprawnienia elektryczne",
-    image: "/certyfikaty-files/sep.jpg",
     pdf: "/certyfikaty-files/sep.pdf",
   },
   {
     slug: "toeic",
     title: "TOEIC C1",
     description: "Zaawansowana znajomość języka angielskiego",
-    image: "/certyfikaty-files/toeic.jpg",
     pdf: "/certyfikaty-files/toeic.pdf",
   },
   {
     slug: "sinf",
     title: "Służba Informacyjna",
     description: "Zaświadczenie o ukończeniu kursu",
-    image: "/certyfikaty-files/sinf.jpg",
     pdf: "/certyfikaty-files/sinf.pdf",
   },
   {
     slug: "placeholder",
     title: "Wkrótce",
     description: "Miejsce na przyszły certyfikat",
-    image: "/certyfikaty-files/placeholder.jpg",
     placeholder: true,
   },
 ];

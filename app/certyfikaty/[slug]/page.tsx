@@ -66,7 +66,7 @@ export default async function CertificatePage({
         <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-card p-10 text-center text-muted">
           Tu pojawi się kolejny certyfikat.
         </div>
-      ) : (
+      ) : cert.image ? (
         <a
           href={cert.pdf ?? cert.image}
           target="_blank"
@@ -83,7 +83,7 @@ export default async function CertificatePage({
             priority
           />
         </a>
-      )}
+      ) : null}
     </main>
   );
 }
