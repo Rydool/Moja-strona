@@ -14,7 +14,7 @@ const facts = [
 ];
 
 export default function Home() {
-  const [flagship, ...otherProjects] = projects;
+  const [flagship, ...otherProjects] = projects.slice(0, 4);
   const listedCerts = certificates.filter((c) => !c.placeholder);
 
   return (

@@ -399,7 +399,6 @@ export const projects: Project[] = [
     featured: true,
     status: "Działa online",
     highlights: [
-      { value: "~1 s", label: "od kodu do podglądu 3D" },
       { value: "STL", label: "gotowy do druku FDM" },
     ],
     specs: [
