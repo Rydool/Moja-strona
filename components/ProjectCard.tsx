@@ -10,7 +10,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       href={`/portfolio/${project.slug}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition-all hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-200/60"
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef0f3_55%,#dfe3e8_100%)]">
+      <div className={`relative aspect-[16/10] overflow-hidden ${project.cover ? "bg-black" : "bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef0f3_55%,#dfe3e8_100%)]"}`}>
         {project.cover ? (
           <Image
             src={project.cover.src}

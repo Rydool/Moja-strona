@@ -60,15 +60,21 @@ export default function Home() {
 
           <div className="fade-in relative mx-auto w-full max-w-sm">
             <div className="absolute -inset-3 -z-10 rounded-3xl border border-line bg-card/60" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-xl shadow-slate-300/50">
-              <Image
-                src="/me.jpg"
-                alt="Kacper Zboch"
-                fill
-                priority
-                sizes="(min-width: 768px) 384px, 90vw"
-                className="object-cover"
-              />
+            <div
+              className="relative grid aspect-[4/5] place-items-end overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_30%,#ffffff_0%,#eef0f3_60%,#dfe3e8_100%)] shadow-xl shadow-slate-300/50"
+              role="img"
+              aria-label="Kacper Zboch"
+            >
+              <svg viewBox="0 0 320 400" className="h-full w-full" fill="none" aria-hidden="true">
+                <circle cx="160" cy="140" r="62" stroke="#94a3b8" strokeWidth="3" strokeDasharray="2 8" strokeLinecap="round" />
+                <path
+                  d="M40 400c0-78 54-128 120-128s120 50 120 128"
+                  stroke="#94a3b8"
+                  strokeWidth="3"
+                  strokeDasharray="2 8"
+                  strokeLinecap="round"
+                />
+              </svg>
             </div>
           </div>
         </div>
@@ -159,7 +165,7 @@ export default function Home() {
             href={`/portfolio/${flagship.slug}`}
             className="group mt-10 grid overflow-hidden rounded-2xl border border-line bg-background transition-all hover:border-slate-300 hover:shadow-lg hover:shadow-slate-200/60 md:grid-cols-2"
           >
-            <div className="relative aspect-square bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef0f3_55%,#dfe3e8_100%)] md:aspect-auto md:min-h-[460px]">
+            <div className={`relative aspect-square md:aspect-auto md:min-h-[460px] ${flagship.cover ? "bg-black" : "bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef0f3_55%,#dfe3e8_100%)]"}`}>
               {flagship.cover && (
                 <Image
                   src={flagship.cover.src}

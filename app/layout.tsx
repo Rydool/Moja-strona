@@ -32,7 +32,7 @@ export const metadata: Metadata = {
       "Projekty z robotyki i mechatroniki, doświadczenie zawodowe i certyfikaty.",
     locale: "pl_PL",
     type: "website",
-    images: ["/projekty/ramie-robotyczne/render.jpg"],
+    images: ["/projekty/ramie-robotyczne/cover.jpg"],
   },
 };
 

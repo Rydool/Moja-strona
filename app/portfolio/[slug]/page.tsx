@@ -101,7 +101,7 @@ export default async function ProjectPage({
 
       {/* OKŁADKA */}
       <div className="mx-auto mt-12 max-w-6xl px-5">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-line bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef0f3_55%,#dfe3e8_100%)]">
+        <div className={`relative aspect-[16/9] overflow-hidden rounded-2xl border border-line ${project.cover ? "bg-black" : "bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef0f3_55%,#dfe3e8_100%)]"}`}>
           {project.cover ? (
             <Image
               src={project.cover.src}
