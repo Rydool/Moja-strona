@@ -28,6 +28,8 @@ export type Project = {
   specs?: { label: string; value: string }[];
   sections?: ProjectSection[];
   gallery?: GalleryImage[];
+  /** Pokazuje interaktywny podgląd 3D (paletyzacja) pod okładką. */
+  viewer3d?: boolean;
   links?: { label: string; href: string; external?: boolean }[];
 };
 
@@ -48,6 +50,7 @@ export const projects: Project[] = [
     status: "W trakcie uruchamiania",
     tags: ["CAD", "Druk 3D", "ESP32-S3", "GRBL", "TypeScript", "three.js", "Kinematyka"],
     featured: true,
+    viewer3d: true,
     highlights: [
       { value: "6", label: "osi obrotowych" },
       { value: "PTP · LIN · CIRC", label: "typy ruchu planera" },
@@ -56,13 +59,15 @@ export const projects: Project[] = [
     ],
     specs: [
       { label: "Liczba osi", value: "6 + chwytak" },
-      { label: "Nadgarstek", value: "sferyczny (A4–A6)" },
-      { label: "Napęd", value: "silniki krokowe z przekładniami" },
-      { label: "Przełożenia", value: "od ok. 4,6 : 1 (A6) do 20 : 1 (A2, A3)" },
+      { label: "Układ kinematyczny", value: "6R, nadgarstek sferyczny (A4–A6)" },
+      { label: "Napęd", value: "silniki krokowe 1,8° z przekładniami" },
+      { label: "Przełożenia A1–A6", value: "9,64 · 20 · 20 · 10 · 9,13 · 4,57 : 1" },
+      { label: "Zakresy przegubów", value: "A1 ±180°, A2 −105…100°, A3 ±180°, A4 ±270°, A5 ±110°, A6 ±270° (limity programowe)" },
       { label: "Sterownik", value: "ESP32-S3, firmware zgodny z GRBL" },
       { label: "Bazowanie", value: "krańcówka na każdej osi" },
       { label: "Zasilanie", value: "24 V" },
-      { label: "Chwytak", value: "szczękowy, napęd serwo, rozwarcie ok. 30 mm" },
+      { label: "Chwytak", value: "dwie szczęki, napęd serwo (PWM), rozwarcie ok. 30 mm" },
+      { label: "Wysokość osi A2", value: "270 mm" },
       { label: "A3 → środek nadgarstka", value: "207,5 mm" },
       { label: "Środek nadgarstka → TCP", value: "133,25 mm" },
     ],
@@ -72,15 +77,44 @@ export const projects: Project[] = [
         paragraphs: [
           "Ramię zaprojektowałem od podstaw w CAD i wykonałem w technologii druku 3D. Każda z sześciu osi jest napędzana silnikiem krokowym przez przekładnię redukcyjną, a całością steruje mikrokontroler ESP32-S3 z firmware zgodnym z GRBL. Wymiary modelu kinematycznego pochodzą bezpośrednio ze złożenia CAD.",
           "Do obsługi robota napisałem własną aplikację webową — odpowiednik panelu operatorskiego robota przemysłowego. Łączy się z robotem przez USB (Web Serial), ma przygotowany transport Wi-Fi (WebSocket) i wbudowany symulator, dzięki któremu każdy program można sprawdzić bez fizycznego robota.",
+          "Cały projekt obejmuje więc trzy warstwy: konstrukcję mechaniczną, elektronikę z firmware oraz oprogramowanie — kinematykę, planowanie ruchu i interfejs operatora.",
         ],
       },
       {
-        title: "Mechanika i elektronika",
+        title: "Konstrukcja mechaniczna",
+        paragraphs: [
+          "Robot ma budowę zbliżoną do klasycznych robotów przemysłowych typu KUKA: obrotową karuzelę (A1), ramię (A2), przedramię (A3) i sferyczny nadgarstek (A4–A6). Oś A4 biegnie wzdłuż przedramienia, A5 jest równoległa do osi A2 i A3, a A6 pokrywa się z osią narzędzia. Dzięki przecięciu osi nadgarstka w jednym punkcie kinematykę odwrotną można rozwiązać analitycznie.",
+        ],
         bullets: [
-          "Konstrukcja 6-osiowa z nadgarstkiem sferycznym i chwytakiem szczękowym napędzanym serwem.",
-          "Silniki krokowe z przekładniami redukcyjnymi — przełożenia dobrane osobno dla każdej osi (od ok. 4,6 : 1 do 20 : 1).",
-          "Sterownik ESP32-S3: sygnały STEP/DIR dla sześciu osi, wspólny sygnał ENABLE, krańcówki do bazowania, PWM chwytaka.",
-          "Okablowanie prowadzone wiązkami ze złączami 12-pinowymi, zasilanie 24 V; pełna dokumentacja pinów i przewodów w arkuszu danych projektu.",
+          "Oś A2 leży 270 mm nad podłożem, przedramię (A3 → środek nadgarstka) ma 207,5 mm, a środek nadgarstka dzieli od końcówki roboczej (TCP) 133,25 mm.",
+          "Człony i obudowy są drukowane w 3D według modelu CAD, z przekładniami redukcyjnymi dobranymi osobno dla każdej osi (od ok. 4,6 : 1 na A6 do 20 : 1 na A2 i A3).",
+          "Chwytak ma dwie szczęki poruszające się ruchem przesuwnym, napędzane serwem sterowanym sygnałem PWM; pełne rozwarcie to ok. 30 mm (po ok. 15 mm skoku na szczękę).",
+          "Złożenie CAD zostało skonwertowane do siatek STL, z których aplikacja buduje wizualizację 3D, a ich zredukowana wersja (kilkaset trójkątów na część, łącznie ok. 0,7 MB) napędza podgląd 3D na tej stronie.",
+        ],
+      },
+      {
+        title: "Elektronika i firmware",
+        paragraphs: [
+          "Sterownikiem jest płytka z ESP32-S3. Sześć osi robota jest mapowanych na osie maszyny X, Y, Z, A, B i C, przy czym 1 mm odpowiada 1° obrotu przegubu — dzięki temu standardowy firmware zgodny z GRBL steruje robotem tak jak zwykłą maszyną wieloosiową. Impulsy kroków generuje sprzętowo peryferium RMT mikrokontrolera.",
+        ],
+        bullets: [
+          "Dla każdej osi: sygnały STEP i DIR do sterownika silnika, wspólny sygnał ENABLE oraz krańcówka do bazowania.",
+          "Osobny kanał PWM obsługuje serwo chwytaka.",
+          "Okablowanie jest poprowadzone wiązkami ze złączami 12-pinowymi; zasilanie robota to 24 V.",
+          "Kroki na stopień wyliczyłem z przełożeń przekładni i parametrów silników; zestawienie pinów i przewodów prowadzę w arkuszu danych projektu.",
+        ],
+      },
+      {
+        title: "Kinematyka i planowanie ruchu",
+        paragraphs: [
+          "Aplikacja liczy kinematykę prostą i odwrotną. Dla zadanej pozycji i orientacji końcówki znajduje do ośmiu rozwiązań (konfiguracje ramienia: przód/tył, łokieć góra/dół, nadgarstek dodatni/ujemny), odrzuca te, które łamią limity przegubów, i wybiera najbliższe bieżącej pozycji — dzięki temu ramię nie „przeskakuje” między konfiguracjami.",
+        ],
+        bullets: [
+          "Ruchy PTP (w przestrzeni przegubów), LIN (po prostej) i CIRC (po łuku przez trzy punkty), a także CONE — obrót narzędzia po stożku wokół nieruchomego TCP.",
+          "Profil prędkości trapezowy z wygładzeniem do krzywej S, zsynchronizowany czasowo dla wszystkich osi.",
+          "Zaokrąglanie narożników (blend) między kolejnymi odcinkami, żeby robot nie zatrzymywał się w punktach pośrednich.",
+          "Automatyczne zwalnianie, gdy któryś przegub zbliża się do swojego limitu prędkości, oraz ostrzeżenia o zmianie konfiguracji w trakcie ruchu po torze (możliwa osobliwość).",
+          "Orientacja narzędzia w konwencji KUKA (A, B, C), definiowane narzędzia (TCP) i własne układy współrzędnych wyznaczane z trzech punktów.",
         ],
       },
       {
@@ -89,14 +123,25 @@ export const projects: Project[] = [
           "Aplikacja napisana w TypeScript (Vite, three.js) obejmuje cały łańcuch: od kinematyki, przez planowanie trajektorii, po generowanie i strumieniowanie G-code do sterownika.",
         ],
         bullets: [
-          "Kinematyka prosta i odwrotna — analityczne IK z 8 konfiguracjami, filtrem limitów i wyborem rozwiązania najbliższego bieżącej pozycji.",
-          "Wizualizacja 3D z modelami CAD robota, podglądem pola roboczego i kamerą narzędzia.",
-          "Planer ruchu PTP / LIN / CIRC z profilem prędkości S-curve, zaokrąglaniem narożników (blend) i automatycznym ograniczaniem prędkości przegubów.",
-          "Kontrola kolizji: człony robota modelowane jako kapsuły, sprawdzanie kolizji własnych, z podłogą i z obiektami otoczenia przed każdym ruchem.",
-          "Własny język programowania robota — punkty, pętle, warunki, zmienne i podprogramy; edytor tekstowy zsynchronizowany z listą kroków, eksport do G-code.",
+          "Wizualizacja 3D z modelami CAD robota, podglądem pola roboczego i kamerą zamontowaną na narzędziu.",
+          "Własny język programowania robota — punkty, pętle, warunki, zmienne i podprogramy; edytor tekstowy zsynchronizowany z listą kroków, kreator palety, wersje programu z podglądem różnic i eksport do G-code.",
           "Workplace: otoczenie z przeszkodami i przedmiotami, symulacja chwytania i grawitacji, import modeli STL i STEP.",
-          "Kalibracja narzędzia (TCP) metodą stożka, układy współrzędnych definiowane z 3 punktów, kreator kierunków i zer osi.",
-          "Funkcje bezpieczeństwa: STOP, tryb T1, override prędkości, tryb krokowy, punkty przerwania, diagnostyka ustawień GRBL.",
+          "Kontrola kolizji: człony robota modelowane jako kapsuły, sprawdzanie kolizji własnych, z podłogą i z obiektami otoczenia przed każdym ruchem.",
+          "Kalibracja narzędzia metodą stożka, kreator kierunków i zer osi, wykresy położeń i prędkości przegubów zaplanowanego programu.",
+          "Diagnostyka ustawień GRBL z kopią zapasową i przywracaniem oraz wskaźnik jakości łącza.",
+        ],
+      },
+      {
+        title: "Bezpieczeństwo",
+        paragraphs: [
+          "Panel ma kilka warstw zabezpieczeń na czas pierwszych prób na rzeczywistym robocie.",
+        ],
+        bullets: [
+          "STOP (także klawiszem Esc), suwak override prędkości 10–100 % działający w trakcie ruchu i tryb T1, który ogranicza prędkości do 250 mm/s w przestrzeni oraz 45°/s w przegubach.",
+          "Znacznik braku bazowania i pytanie o potwierdzenie przed startem programu na niebazowanym robocie.",
+          "Tryb krokowy, punkty przerwania i wznawianie programu od przerwanego kroku po alarmie lub utracie połączenia.",
+          "Spowolnienie ruchu ręcznego w pobliżu limitów przegubów i podświetlanie członów będących w kolizji.",
+          "Cały program jest planowany i sprawdzany przed pierwszym ruchem — przy błędzie robot nie rusza.",
         ],
       },
       {
@@ -105,6 +150,13 @@ export const projects: Project[] = [
           "410 testów jednostkowych (Vitest) i 38 testów przeglądarkowych (Playwright).",
           "Ciągła integracja w GitHub Actions — typy, testy i build przy każdej zmianie.",
           "Interfejs w dwóch językach (PL / EN) i układ dostosowany do tabletu i telefonu.",
+        ],
+      },
+      {
+        title: "Podgląd 3D na tej stronie",
+        paragraphs: [
+          "Interaktywna scena powyżej korzysta z tego samego modelu robota (zredukowane siatki CAD) i tej samej kinematyki (FK i IK), co symulator w panelu sterowania. Klocki mają 24 mm, bo tyle pozwala rozwarcie szczęk chwytaka (29,9 mm). Program demonstracyjny to paletyzacja: robot pobiera klocek z taśmociągu, dojeżdża do niego ruchem PTP, opuszcza się ruchem LIN, zamyka chwytak, unosi klocek i przenosi go nad paletę, gdzie układa go w dwóch warstwach po cztery sztuki. Następnie rozładowuje paletę klocek po klocku na drugi taśmociąg, który odwozi je do pojemnika.",
+          "To animacja zaplanowana w tej samej konwencji co programy panelu — nie nagranie z fizycznego robota.",
         ],
       },
       {
@@ -184,7 +236,6 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: "Relacja z zawodów", href: "/aktualnosci#1" },
       { label: "Strona Legendary Rover", href: "https://legendary.prz.edu.pl/", external: true },
     ],
   },

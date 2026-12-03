@@ -48,6 +48,7 @@ export default function AktualnosciPage() {
           lead="Zawody, postępy w projektach i inne wydarzenia."
           className="mb-0"
         />
+        {posts.length > 0 && (
         <div className="inline-flex rounded-lg border border-line bg-card p-1 text-sm">
           {(["newest", "oldest"] as const).map((m) => (
             <button
@@ -62,8 +63,15 @@ export default function AktualnosciPage() {
             </button>
           ))}
         </div>
+        )}
       </div>
 
+      {posts.length === 0 ? (
+        <div className="mt-12 rounded-2xl border border-dashed border-slate-300 bg-card p-10 text-center">
+          <p className="text-lg font-medium">Na razie brak aktualności</p>
+          <p className="mt-2 text-muted">Nowe wpisy pojawią się tu wkrótce.</p>
+        </div>
+      ) : (
       <div className="mt-12 grid gap-12 lg:grid-cols-[220px_1fr]">
         <aside className="hidden lg:block">
           <nav className="sticky top-24">
@@ -93,6 +101,7 @@ export default function AktualnosciPage() {
           ))}
         </div>
       </div>
+      )}
     </main>
   );
 }

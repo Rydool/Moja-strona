@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FiArrowUpRight, FiMail } from "react-icons/fi";
 import Gallery from "../../../components/Gallery";
+import ArmViewerLoader from "../../../components/viewer/ArmViewerLoader";
 import { BackLink, CoverPlaceholder, Tag } from "../../../components/ui";
 import { getProject, projects } from "../../../data/projects";
 
@@ -92,6 +93,28 @@ export default async function ProjectPage({
           )}
         </div>
       </div>
+
+      {/* PODGLĄD 3D */}
+      {project.viewer3d && project.cover && (
+        <section className="mx-auto mt-16 max-w-6xl px-5" aria-labelledby="viewer-title">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Podgląd 3D</p>
+          <h2 id="viewer-title" className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
+            Paletyzacja w pętli
+          </h2>
+          <p className="mt-3 max-w-3xl leading-relaxed text-muted">
+            Robot pobiera klocki z taśmociągu i układa je na palecie w dwóch warstwach, a potem rozładowuje
+            paletę na drugi taśmociąg — i tak w kółko. Scenę możesz swobodnie obracać: przeciągnij myszą lub
+            palcem, a po kliknięciu w scenę zbliżysz ją kółkiem myszy. Widok pokazuje uproszczony model CAD robota
+            z aplikacji sterującej, poruszany tą samą kinematyką (proste i odwrotne zadanie kinematyki).
+          </p>
+          <div className="mt-6">
+            <ArmViewerLoader fallbackSrc={project.cover.src} />
+          </div>
+          <p className="mt-3 text-sm text-subtle">
+            To animacja programu demonstracyjnego, a nie nagranie z fizycznego robota.
+          </p>
+        </section>
+      )}
 
       {/* TREŚĆ */}
       <div className="mx-auto mt-16 grid max-w-6xl gap-14 px-5 lg:grid-cols-[1fr_320px]">
