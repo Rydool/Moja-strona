@@ -97,9 +97,8 @@ export const skills: SkillGroup[] = [
   {
     title: "Oprogramowanie",
     items: [
-      "CAD 3D (Fusion 360 / SolidWorks)",
+      "CAD 3D (Fusion 360)",
       "Podstawy PLC",
-      "Podstawy systemów wizyjnych",
       "Projektowanie modeli 3D",
     ],
   },
