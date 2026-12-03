@@ -5,12 +5,18 @@ export type ProjectSection = {
   icon?: SectionIcon;
   paragraphs?: string[];
   bullets?: string[];
+  /** Duże zdjęcia wkomponowane w opis sekcji. */
+  figures?: GalleryImage[];
 };
 
 export type GalleryImage = {
   src: string;
   alt: string;
   caption?: string;
+  /** Na szerokich ekranach zajmuje całą szerokość siatki. */
+  wide?: boolean;
+  href?: string;
+  hrefLabel?: string;
   width: number;
   height: number;
 };
@@ -32,7 +38,6 @@ export type Project = {
   /** Trzy–cztery krótkie filary projektu nad opisem. */
   pillars?: { title: string; text: string }[];
   sections?: ProjectSection[];
-  gallery?: GalleryImage[];
   /** Pokazuje interaktywny podgląd 3D (paletyzacja) pod okładką. */
   viewer3d?: boolean;
   links?: { label: string; href: string; external?: boolean }[];
@@ -112,6 +117,60 @@ export const projects: Project[] = [
           "Chwytak ma dwie szczęki poruszające się ruchem przesuwnym, napędzane serwem sterowanym sygnałem PWM; pełne rozwarcie to ok. 30 mm (po ok. 15 mm skoku na szczękę).",
           "Złożenie CAD zostało skonwertowane do siatek STL, z których aplikacja buduje wizualizację 3D, a ich zredukowana wersja (kilkaset trójkątów na część, łącznie ok. 0,7 MB) napędza podgląd 3D na tej stronie.",
         ],
+        figures: [
+            {
+              src: `${ARM}/cad-podstawa.webp`,
+              alt: "Podstawa ramienia (oś A1), widok z góry",
+              caption: "Podstawa osi A1: korpus na płycie montażowej, widoczne śruby mocujące i łożyskowanie wału.",
+              width: 1600,
+              height: 900,
+            },
+            {
+              src: `${ARM}/cad-karuzela.webp`,
+              alt: "Karuzela osi A1 od środka",
+              caption: "Człon obrotowy osi A1 od środka: przekładnia pasowa (pasek zębaty) prowadzi napęd do osi A2.",
+              width: 1600,
+              height: 900,
+            },
+            {
+              src: `${ARM}/cad-ramie.webp`,
+              alt: "Człon osi A3 z przekładnią cykloidalną osi A2",
+              caption: "Wnętrze członu osi A3 wraz z przekładnią cykloidalną osi A2 na dole.",
+              width: 1600,
+              height: 900,
+              wide: true,
+              href: "/portfolio/przekladnia-cykloidalna",
+              hrefLabel: "Zobacz projekt: Przekładnia cykloidalna",
+            },
+            {
+              src: `${ARM}/cad-silnik-gora.webp`,
+              alt: "Oś A4: silnik krokowy z przekładnią, widok z boku",
+              caption: "Oś A4: silnik krokowy z przekładnią w obudowie, widok z boku na wiązkę, płytkę i mocowania.",
+              width: 1600,
+              height: 900,
+            },
+            {
+              src: `${ARM}/cad-silnik-bok.webp`,
+              alt: "Oś A6: silnik krokowy z przekładnią, widok z boku",
+              caption: "Oś A6: silnik krokowy z przekładnią, widok z boku — śruby ściągające i obudowa przekładni.",
+              width: 1600,
+              height: 900,
+            },
+            {
+              src: `${ARM}/cad-przekladnia.webp`,
+              alt: "Przekładnia planetarna",
+              caption: "Przekładnia planetarna: koło słoneczne, trzy satelity i wieniec.",
+              width: 1600,
+              height: 900,
+            },
+            {
+              src: `${ARM}/cad-chwytak.webp`,
+              alt: "Chwytak",
+              caption: "Chwytak z dwiema szczękami na prowadnicach.",
+              width: 1600,
+              height: 900,
+            },
+        ],
       },
       {
         title: "Elektronika i firmware",
@@ -154,6 +213,30 @@ export const projects: Project[] = [
           "Kalibracja narzędzia metodą stożka, kreator kierunków i zer osi, wykresy położeń i prędkości przegubów zaplanowanego programu.",
           "Diagnostyka ustawień GRBL z kopią zapasową i przywracaniem oraz wskaźnik jakości łącza.",
         ],
+        figures: [
+            {
+              src: `${ARM}/panel-overview.png`,
+              alt: "Widok główny panelu sterowania",
+              caption: "Widok główny panelu: scena 3D z otoczeniem robota i programem „Wieża z trzech kostek”.",
+              width: 1440,
+              height: 900,
+              wide: true,
+            },
+            {
+              src: `${ARM}/panel-program.png`,
+              alt: "Panel programu robota",
+              caption: "Programator: punkty z flagami konfiguracji i lista kroków.",
+              width: 600,
+              height: 836,
+            },
+            {
+              src: `${ARM}/panel-plot.png`,
+              alt: "Wykres przebiegu programu",
+              caption: "Wykres zaplanowanego programu: położenia i prędkości przegubów w czasie.",
+              width: 860,
+              height: 792,
+            },
+        ],
       },
       {
         title: "Bezpieczeństwo",
@@ -184,92 +267,6 @@ export const projects: Project[] = [
         paragraphs: [
           "Panel sterowania jest gotowy i przetestowany na symulatorze. Robot jest w fazie uruchamiania — trwają pierwsze testy poszczególnych osi na rzeczywistym sprzęcie.",
         ],
-      },
-    ],
-    gallery: [
-      {
-        src: `${ARM}/cad-podstawa.webp`,
-        alt: "Podstawa ramienia (oś A1), widok z góry",
-        caption: "Podstawa osi A1: korpus na płycie montażowej, widoczne śruby mocujące i łożyskowanie wału.",
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${ARM}/cad-karuzela.webp`,
-        alt: "Karuzela osi A1 od środka",
-        caption: "Człon obrotowy osi A1 od środka: przekładnia pasowa (pasek zębaty) prowadzi napęd do osi A2.",
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${ARM}/cad-ramie.webp`,
-        alt: "Wnętrze członu ramienia",
-        caption: "Wnętrze członu z przekładnią na sworzniach i elementami mocującymi.",
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${ARM}/cad-silnik-gora.webp`,
-        alt: "Silnik krokowy z przekładnią, widok z góry",
-        caption: "Silnik krokowy z przekładnią w obudowie: widok z góry na wiązkę, płytkę i mocowania.",
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${ARM}/cad-silnik-bok.webp`,
-        alt: "Silnik krokowy z przekładnią, widok z boku",
-        caption: "Ten sam zespół napędowy z boku: śruby ściągające i obudowa przekładni.",
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${ARM}/cad-przekladnia.webp`,
-        alt: "Przekładnia planetarna",
-        caption: "Przekładnia planetarna: koło słoneczne, trzy satelity i wieniec.",
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${ARM}/cad-chwytak.webp`,
-        alt: "Chwytak",
-        caption: "Chwytak z dwiema szczękami na prowadnicach.",
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${ARM}/panel-overview.png`,
-        alt: "Widok główny panelu sterowania",
-        caption: "Widok główny panelu: scena 3D z otoczeniem robota i programem „Wieża z trzech kostek”.",
-        width: 1440,
-        height: 900,
-      },
-      {
-        src: `${ARM}/panel-program.png`,
-        alt: "Panel programu robota",
-        caption: "Programator: punkty z flagami konfiguracji i lista kroków.",
-        width: 600,
-        height: 836,
-      },
-      {
-        src: `${ARM}/panel-plot.png`,
-        alt: "Wykres przebiegu programu",
-        caption: "Wykres zaplanowanego programu: położenia i prędkości przegubów w czasie.",
-        width: 860,
-        height: 792,
-      },
-      {
-        src: `${ARM}/panel-tcp-target.png`,
-        alt: "Cel TCP w scenie 3D",
-        caption: "Cel TCP: przeciągany uchwyt w scenie i rozwiązanie kinematyki odwrotnej.",
-        width: 816,
-        height: 568,
-      },
-      {
-        src: `${ARM}/panel-picker.png`,
-        alt: "Paleta wyboru kroku programu",
-        caption: "Paleta wyboru kroku z wyszukiwarką i opisami.",
-        width: 600,
-        height: 836,
       },
     ],
   },

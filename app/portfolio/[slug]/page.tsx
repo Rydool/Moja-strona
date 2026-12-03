@@ -15,7 +15,7 @@ import {
   FiShield,
   FiTool,
 } from "react-icons/fi";
-import Gallery from "../../../components/Gallery";
+import Figures from "../../../components/Figures";
 import ArmViewerLoader from "../../../components/viewer/ArmViewerLoader";
 import { BackLink, CoverPlaceholder, Tag } from "../../../components/ui";
 import { getProject, projects, type SectionIcon } from "../../../data/projects";
@@ -66,7 +66,7 @@ export default async function ProjectPage({
   return (
     <main className="pb-24 pt-28">
       {/* NAGŁÓWEK */}
-      <header className="mx-auto max-w-6xl px-5">
+      <header className="mx-auto max-w-[1480px] px-5">
         <BackLink href="/portfolio" label="Portfolio" />
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
           <div>
@@ -100,7 +100,7 @@ export default async function ProjectPage({
       </header>
 
       {/* OKŁADKA */}
-      <div className="mx-auto mt-12 max-w-6xl px-5">
+      <div className="mx-auto mt-12 max-w-[1480px] px-5">
         <div className={`relative aspect-[16/9] overflow-hidden rounded-2xl border border-line ${project.cover ? "bg-black" : "bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef0f3_55%,#dfe3e8_100%)]"}`}>
           {project.cover ? (
             <Image
@@ -119,7 +119,7 @@ export default async function ProjectPage({
 
       {/* PODGLĄD 3D */}
       {project.viewer3d && project.cover && (
-        <section className="mx-auto mt-16 max-w-6xl px-5" aria-labelledby="viewer-title">
+        <section className="mx-auto mt-16 max-w-[1480px] px-5" aria-labelledby="viewer-title">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Podgląd 3D</p>
           <h2 id="viewer-title" className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
             Paletyzacja w pętli
@@ -140,7 +140,7 @@ export default async function ProjectPage({
       )}
 
       {/* TREŚĆ */}
-      <div className="mx-auto mt-16 grid max-w-6xl gap-14 px-5 lg:grid-cols-[1fr_320px]">
+      <div className="mx-auto mt-16 grid max-w-[1480px] gap-14 px-5 xl:grid-cols-[1fr_340px]">
         <article className="min-w-0 space-y-14">
           {project.pillars && (
             <div className="grid gap-4 sm:grid-cols-3">
@@ -171,15 +171,16 @@ export default async function ProjectPage({
                     <h2 className="text-2xl font-semibold tracking-tight">{s.title}</h2>
                   </div>
                 </div>
-                <div className="mt-5 space-y-4 leading-relaxed text-muted">
+                <div className="mt-5 max-w-4xl space-y-4 leading-relaxed text-muted">
                   {s.paragraphs?.map((p, i) => (
                     <p key={p.slice(0, 40)} className={i === 0 ? "text-lg text-foreground/80" : "text-base"}>
                       {p}
                     </p>
                   ))}
                 </div>
+                {s.figures && <Figures images={s.figures} />}
                 {s.bullets && (
-                  <ul className="mt-6 grid gap-3 md:grid-cols-2">
+                  <ul className="mt-8 grid gap-3 md:grid-cols-2">
                     {s.bullets.map((b) => (
                       <li
                         key={b.slice(0, 40)}
@@ -213,17 +214,9 @@ export default async function ProjectPage({
             </section>
           )}
 
-          {project.gallery && project.gallery.length > 0 && (
-            <section>
-              <h2 className="text-2xl font-semibold tracking-tight">Galeria</h2>
-              <div className="mt-6">
-                <Gallery images={project.gallery} />
-              </div>
-            </section>
-          )}
         </article>
 
-        <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+        <aside className="space-y-6 xl:sticky xl:top-24 xl:self-start">
           {project.specs && (
             <div className="rounded-2xl border border-line bg-card p-6">
               <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-subtle">
