@@ -84,10 +84,21 @@ export default async function ProjectPage({
                 <Tag key={t}>{t}</Tag>
               ))}
             </div>
+            {project.links?.filter((l) => l.external).slice(0, 1).map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90"
+              >
+                {l.label} <FiArrowUpRight />
+              </a>
+            ))}
           </div>
 
           {project.highlights && (
-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
+            <dl className={`grid gap-px overflow-hidden rounded-2xl border border-line bg-line ${project.highlights.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
               {project.highlights.map((h) => (
                 <div key={h.label} className="bg-card p-5">
                   <dt className="text-xl font-semibold tracking-tight">{h.value}</dt>
