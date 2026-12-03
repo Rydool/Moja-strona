@@ -472,7 +472,7 @@ export class ArmScene {
     const BLACK = 0x1b1d21;
     const parts = [
       { file: "axis1", frame: 0, color: 0x0e0f12 },
-      { file: "axis2", frame: 1, color: 0x0e0f12 },
+      { file: "axis2", frame: 1, color: CREAM },
       { file: "axis3", frame: 2, color: CREAM },
       { file: "axis4", frame: 3, color: CREAM },
       { file: "axis5", frame: 4, color: CREAM },
