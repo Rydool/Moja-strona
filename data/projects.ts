@@ -13,7 +13,7 @@ export type GalleryImage = {
   src: string;
   alt: string;
   caption?: string;
-  /** Na szerokich ekranach zajmuje całą szerokość siatki. */
+  /** Zdjęcie: szerokie (cała szerokość siatki); okładka: wypełnia ramkę bez marginesów. */
   wide?: boolean;
   href?: string;
   hrefLabel?: string;
@@ -44,6 +44,7 @@ export type Project = {
 };
 
 const ARM = "/projekty/ramie-robotyczne";
+const GEAR = "/projekty/przekladnia-cykloidalna";
 
 export const projects: Project[] = [
   {
@@ -100,22 +101,22 @@ export const projects: Project[] = [
         title: "O projekcie",
         icon: "info",
         paragraphs: [
-          "Ramię zaprojektowałem od podstaw w CAD i wykonałem w technologii druku 3D. Każda z sześciu osi jest napędzana silnikiem krokowym przez przekładnię redukcyjną, a całością steruje mikrokontroler ESP32-S3 z firmware zgodnym z GRBL. Wymiary modelu kinematycznego pochodzą bezpośrednio ze złożenia CAD.",
-          "Do obsługi robota napisałem własną aplikację webową — odpowiednik panelu operatorskiego robota przemysłowego. Łączy się z robotem przez USB (Web Serial), ma przygotowany transport Wi-Fi (WebSocket) i wbudowany symulator, dzięki któremu każdy program można sprawdzić bez fizycznego robota.",
-          "Cały projekt obejmuje więc trzy warstwy: konstrukcję mechaniczną, elektronikę z firmware oraz oprogramowanie — kinematykę, planowanie ruchu i interfejs operatora.",
+          "Sześcioosiowe ramię robotyczne zaprojektowane od zera: konstrukcja w CAD, korpus drukowany w 3D, własna elektronika i własny program sterujący, który działa w przeglądarce. Robot porusza przedmioty jak maszyny przemysłowe — pobiera, przenosi i odkłada.",
+          "Animacja powyżej jest liczona tą samą kinematyką i na tym samym modelu CAD, których używa symulator w panelu sterowania.",
         ],
       },
       {
         title: "Konstrukcja mechaniczna",
         icon: "tool",
         paragraphs: [
-          "Robot ma budowę zbliżoną do klasycznych robotów przemysłowych typu KUKA: obrotową karuzelę (A1), ramię (A2), przedramię (A3) i sferyczny nadgarstek (A4–A6). Oś A4 biegnie wzdłuż przedramienia, A5 jest równoległa do osi A2 i A3, a A6 pokrywa się z osią narzędzia. Dzięki przecięciu osi nadgarstka w jednym punkcie kinematykę odwrotną można rozwiązać analitycznie.",
+          "Budowa jak w klasycznych robotach przemysłowych: obrotowa podstawa (A1), ramię (A2), przedramię (A3) i trzyosiowy nadgarstek (A4–A6).",
+          "Osie nadgarstka przecinają się w jednym punkcie, dlatego kinematykę odwrotną można policzyć wzorami, bez iteracji.",
         ],
         bullets: [
-          "Oś A2 leży 270 mm nad podłożem, przedramię (A3 → środek nadgarstka) ma 207,5 mm, a środek nadgarstka dzieli od końcówki roboczej (TCP) 133,25 mm.",
-          "Człony i obudowy są drukowane w 3D według modelu CAD, z przekładniami redukcyjnymi dobranymi osobno dla każdej osi (od ok. 4,6 : 1 na A6 do 20 : 1 na A2 i A3).",
-          "Chwytak ma dwie szczęki poruszające się ruchem przesuwnym, napędzane serwem sterowanym sygnałem PWM; pełne rozwarcie to ok. 30 mm (po ok. 15 mm skoku na szczękę).",
-          "Złożenie CAD zostało skonwertowane do siatek STL, z których aplikacja buduje wizualizację 3D, a ich zredukowana wersja (kilkaset trójkątów na część, łącznie ok. 0,7 MB) napędza podgląd 3D na tej stronie.",
+          "Zasięg: oś A2 na wysokości 270 mm, przedramię 207,5 mm, od środka nadgarstka do końcówki 133,25 mm.",
+          "Napęd: silniki krokowe i osobna przekładnia redukcyjna na każdej osi, od 4,6 : 1 (A6) do 20 : 1 (A2, A3).",
+          "Chwytak: dwie szczęki napędzane serwem, rozwarcie ok. 30 mm.",
+          "Wykonanie: człony i obudowy drukowane w 3D.",
         ],
         figures: [
             {
@@ -176,42 +177,41 @@ export const projects: Project[] = [
         title: "Elektronika i firmware",
         icon: "cpu",
         paragraphs: [
-          "Sterownikiem jest płytka z ESP32-S3. Sześć osi robota jest mapowanych na osie maszyny X, Y, Z, A, B i C, przy czym 1 mm odpowiada 1° obrotu przegubu — dzięki temu standardowy firmware zgodny z GRBL steruje robotem tak jak zwykłą maszyną wieloosiową. Impulsy kroków generuje sprzętowo peryferium RMT mikrokontrolera.",
+          "Sterownikiem jest mikrokontroler ESP32-S3. Każdą oś porusza silnik krokowy, a krańcówki pozwalają robotowi samodzielnie znaleźć położenie zerowe.",
+          "Firmware jest zgodny z GRBL: osie robota są widziane jako X, Y, Z, A, B i C (1 mm = 1°), więc gotowe oprogramowanie steruje nim jak maszyną wieloosiową.",
         ],
         bullets: [
-          "Dla każdej osi: sygnały STEP i DIR do sterownika silnika, wspólny sygnał ENABLE oraz krańcówka do bazowania.",
-          "Osobny kanał PWM obsługuje serwo chwytaka.",
-          "Okablowanie jest poprowadzone wiązkami ze złączami 12-pinowymi; zasilanie robota to 24 V.",
-          "Kroki na stopień wyliczyłem z przełożeń przekładni i parametrów silników; zestawienie pinów i przewodów prowadzę w arkuszu danych projektu.",
+          "Na każdą oś: sygnały STEP i DIR, wspólny ENABLE i krańcówka; serwo chwytaka ma osobny kanał PWM.",
+          "Zasilanie 24 V, okablowanie wiązkami ze złączami 12-pinowymi.",
+          "Impulsy kroków generuje sprzętowo peryferium RMT mikrokontrolera.",
         ],
       },
       {
-        title: "Kinematyka i planowanie ruchu",
+        title: "Jak robot się porusza",
         icon: "route",
         paragraphs: [
-          "Aplikacja liczy kinematykę prostą i odwrotną. Dla zadanej pozycji i orientacji końcówki znajduje do ośmiu rozwiązań (konfiguracje ramienia: przód/tył, łokieć góra/dół, nadgarstek dodatni/ujemny), odrzuca te, które łamią limity przegubów, i wybiera najbliższe bieżącej pozycji — dzięki temu ramię nie „przeskakuje” między konfiguracjami.",
+          "Wskazujesz, gdzie ma trafić końcówka, a program wylicza kąty wszystkich sześciu osi i planuje ruch tak, żeby był płynny.",
+          "Kinematyka odwrotna daje do ośmiu rozwiązań (przód/tył, łokieć góra/dół, nadgarstek dodatni/ujemny). Program odrzuca te poza limitami przegubów i wybiera najbliższe bieżącej pozycji, dzięki czemu ramię nie przeskakuje między konfiguracjami.",
         ],
         bullets: [
-          "Ruchy PTP (w przestrzeni przegubów), LIN (po prostej) i CIRC (po łuku przez trzy punkty), a także CONE — obrót narzędzia po stożku wokół nieruchomego TCP.",
-          "Profil prędkości trapezowy z wygładzeniem do krzywej S, zsynchronizowany czasowo dla wszystkich osi.",
-          "Zaokrąglanie narożników (blend) między kolejnymi odcinkami, żeby robot nie zatrzymywał się w punktach pośrednich.",
-          "Automatyczne zwalnianie, gdy któryś przegub zbliża się do swojego limitu prędkości, oraz ostrzeżenia o zmianie konfiguracji w trakcie ruchu po torze (możliwa osobliwość).",
-          "Orientacja narzędzia w konwencji KUKA (A, B, C), definiowane narzędzia (TCP) i własne układy współrzędnych wyznaczane z trzech punktów.",
+          "Ruchy PTP (po najkrótszej drodze przegubów), LIN (po prostej), CIRC (po łuku) i CONE (obrót narzędzia po stożku).",
+          "Profil prędkości trapezowy z wygładzeniem do krzywej S, zsynchronizowany dla wszystkich osi.",
+          "Zaokrąglanie narożników, żeby robot nie zatrzymywał się w punktach pośrednich.",
+          "Automatyczne zwalnianie przy limitach prędkości przegubów i ostrzeżenie o możliwej osobliwości.",
         ],
       },
       {
-        title: "Panel sterowania — aplikacja webowa",
+        title: "Panel sterowania",
         icon: "monitor",
         paragraphs: [
-          "Aplikacja napisana w TypeScript (Vite, three.js) obejmuje cały łańcuch: od kinematyki, przez planowanie trajektorii, po generowanie i strumieniowanie G-code do sterownika.",
+          "Aplikacja w przeglądarce, odpowiednik panelu operatorskiego robota przemysłowego. Łączy się z robotem przez USB i ma wbudowany symulator, więc każdy program można sprawdzić bez sprzętu.",
+          "Napisana w TypeScript (Vite, three.js).",
         ],
         bullets: [
-          "Wizualizacja 3D z modelami CAD robota, podglądem pola roboczego i kamerą zamontowaną na narzędziu.",
-          "Własny język programowania robota — punkty, pętle, warunki, zmienne i podprogramy; edytor tekstowy zsynchronizowany z listą kroków, kreator palety, wersje programu z podglądem różnic i eksport do G-code.",
-          "Workplace: otoczenie z przeszkodami i przedmiotami, symulacja chwytania i grawitacji, import modeli STL i STEP.",
-          "Kontrola kolizji: człony robota modelowane jako kapsuły, sprawdzanie kolizji własnych, z podłogą i z obiektami otoczenia przed każdym ruchem.",
-          "Kalibracja narzędzia metodą stożka, kreator kierunków i zer osi, wykresy położeń i prędkości przegubów zaplanowanego programu.",
-          "Diagnostyka ustawień GRBL z kopią zapasową i przywracaniem oraz wskaźnik jakości łącza.",
+          "Własny język programów: punkty, pętle, warunki, podprogramy; edytor tekstowy zsynchronizowany z listą kroków i eksport do G-code.",
+          "Wizualizacja 3D, otoczenie z przeszkodami i symulacja chwytania przedmiotów.",
+          "Kontrola kolizji przed każdym ruchem.",
+          "Kalibracja narzędzia, wykresy położeń i prędkości przegubów, diagnostyka ustawień GRBL.",
         ],
         figures: [
             {
@@ -242,14 +242,13 @@ export const projects: Project[] = [
         title: "Bezpieczeństwo",
         icon: "shield",
         paragraphs: [
-          "Panel ma kilka warstw zabezpieczeń na czas pierwszych prób na rzeczywistym robocie.",
+          "Pierwsze próby na prawdziwym robocie są obwarowane kilkoma zabezpieczeniami.",
         ],
         bullets: [
-          "STOP (także klawiszem Esc), suwak override prędkości 10–100 % działający w trakcie ruchu i tryb T1, który ogranicza prędkości do 250 mm/s w przestrzeni oraz 45°/s w przegubach.",
-          "Znacznik braku bazowania i pytanie o potwierdzenie przed startem programu na niebazowanym robocie.",
-          "Tryb krokowy, punkty przerwania i wznawianie programu od przerwanego kroku po alarmie lub utracie połączenia.",
-          "Spowolnienie ruchu ręcznego w pobliżu limitów przegubów i podświetlanie członów będących w kolizji.",
-          "Cały program jest planowany i sprawdzany przed pierwszym ruchem — przy błędzie robot nie rusza.",
+          "STOP (także klawiszem Esc), suwak prędkości 10–100 % działający w trakcie ruchu i tryb T1 z limitem 250 mm/s.",
+          "Pytanie o potwierdzenie przed startem programu na niebazowanym robocie.",
+          "Tryb krokowy i wznawianie programu od przerwanego kroku po alarmie.",
+          "Program jest sprawdzany przed pierwszym ruchem — przy błędzie robot nie rusza.",
         ],
       },
       {
@@ -257,15 +256,15 @@ export const projects: Project[] = [
         icon: "check",
         bullets: [
           "410 testów jednostkowych (Vitest) i 38 testów przeglądarkowych (Playwright).",
-          "Ciągła integracja w GitHub Actions — typy, testy i build przy każdej zmianie.",
-          "Interfejs w dwóch językach (PL / EN) i układ dostosowany do tabletu i telefonu.",
+          "Ciągła integracja w GitHub Actions: typy, testy i build przy każdej zmianie.",
+          "Interfejs po polsku i angielsku, układ dostosowany do tabletu i telefonu.",
         ],
       },
       {
         title: "Stan prac",
         icon: "flag",
         paragraphs: [
-          "Panel sterowania jest gotowy i przetestowany na symulatorze. Robot jest w fazie uruchamiania — trwają pierwsze testy poszczególnych osi na rzeczywistym sprzęcie.",
+          "Panel sterowania jest gotowy i przetestowany na symulatorze. Robot jest w fazie uruchamiania: trwają pierwsze testy osi na rzeczywistym sprzęcie.",
         ],
       },
     ],
@@ -281,9 +280,91 @@ export const projects: Project[] = [
   {
     slug: "przekladnia-cykloidalna",
     title: "Przekładnia cykloidalna",
-    summary: "Przekładnia zastosowana w robocie – projekt i konstrukcja własna.",
-    tags: ["Mechanika", "Robotyka"],
-    pending: true,
+    summary:
+      "Przekładnia cykloidalna 20 : 1 do ramienia robotycznego — wydrukowana w 3D, ze stalowymi prętami i mosiężnymi tulejkami.",
+    cover: {
+      src: `${GEAR}/cover.webp`,
+      alt: "Przekładnia cykloidalna, widok z góry pod kątem",
+      width: 1800,
+      height: 1013,
+      wide: true,
+    },
+    tags: ["Mechanika", "CAD", "Druk 3D", "Robotyka"],
+    highlights: [
+      { value: "20 : 1", label: "przełożenie" },
+      { value: "Druk 3D", label: "technologia wykonania" },
+    ],
+    specs: [
+      { label: "Typ", value: "przekładnia cykloidalna" },
+      { label: "Przełożenie", value: "20 : 1" },
+      { label: "Wykonanie", value: "elementy drukowane w 3D" },
+      { label: "Elementy metalowe", value: "stalowe pręty, mosiężne tulejki" },
+      { label: "Zastosowanie", value: "oś A2 ramienia robotycznego 6-DOF" },
+    ],
+    sections: [
+      {
+        title: "O projekcie",
+        icon: "info",
+        paragraphs: [
+          "Przekładnia cykloidalna to kompaktowy reduktor o dużym przełożeniu: tu 20 : 1, czyli 20 obrotów silnika daje jeden obrót wyjścia. Zaprojektowałem ją od zera do ramienia robotycznego 6-DOF, gdzie napędza oś A2.",
+          "Tarcze cykloidalne toczą się po pierścieniu sworzni, co w jednym stopniu daje duże przełożenie przy małych gabarytach.",
+        ],
+        bullets: [
+          "Materiały: obudowa i tarcze drukowane w 3D, sworznie ze stalowych prętów, tulejki mosiężne.",
+          "Zastosowanie: oś A2 ramienia robotycznego 6-DOF.",
+        ],
+        figures: [
+          {
+            src: `${GEAR}/widok-gora.webp`,
+            alt: "Przekładnia cykloidalna, widok z góry",
+            caption: "Widok z góry: obudowa z otworami montażowymi i tarcza wyjściowa.",
+            width: 1800,
+            height: 760,
+            wide: true,
+          },
+          {
+            src: `${GEAR}/widok-bok.webp`,
+            alt: "Przekładnia cykloidalna, widok z boku",
+            caption: "Obudowa z boku, pod kątem.",
+            width: 1800,
+            height: 760,
+            wide: true,
+          },
+        ],
+      },
+      {
+        title: "Budowa",
+        icon: "tool",
+        paragraphs: [
+          "Wewnątrz: pierścień stalowych prętów i tarcze cykloidalne, które toczą się po nim i redukują obroty. Przekroje poniżej pokazują układ części w obudowie.",
+        ],
+        figures: [
+          {
+            src: `${GEAR}/wnetrze.webp`,
+            alt: "Wnętrze przekładni cykloidalnej",
+            caption: "Wnętrze przekładni: pierścień prętów i tarcze cykloidalne.",
+            width: 1800,
+            height: 1013,
+            wide: true,
+          },
+          {
+            src: `${GEAR}/przekroj-1.webp`,
+            alt: "Przekrój przekładni cykloidalnej",
+            caption: "Przekrój przekładni; kolory oznaczają poszczególne części.",
+            width: 937,
+            height: 401,
+          },
+          {
+            src: `${GEAR}/przekroj-2.webp`,
+            alt: "Przekrój przekładni cykloidalnej, wariant drugi",
+            caption: "Drugi przekrój, w innym układzie kolorów.",
+            width: 1640,
+            height: 636,
+          },
+        ],
+      },
+    ],
+    links: [{ label: "Użyta w projekcie: Ramię robotyczne 6-DOF", href: "/portfolio/ramie-robotyczne" }],
   },
   {
     slug: "modul-analizy-gleby",

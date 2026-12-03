@@ -100,6 +100,7 @@ export default async function ProjectPage({
       </header>
 
       {/* OKŁADKA */}
+      {!project.viewer3d && (
       <div className="mx-auto mt-12 max-w-[1480px] px-5">
         <div className={`relative aspect-[16/9] overflow-hidden rounded-2xl border border-line ${project.cover ? "bg-black" : "bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef0f3_55%,#dfe3e8_100%)]"}`}>
           {project.cover ? (
@@ -109,33 +110,19 @@ export default async function ProjectPage({
               fill
               priority
               sizes="(min-width: 1152px) 1152px, 100vw"
-              className="object-contain p-6 md:p-10"
+              className={project.cover.wide ? "object-cover" : "object-contain p-6 md:p-10"}
             />
           ) : (
             <CoverPlaceholder title={project.title} />
           )}
         </div>
       </div>
+      )}
 
-      {/* PODGLĄD 3D */}
+      {/* WIZUALIZACJA 3D: pierwsza rzecz pod nagłówkiem */}
       {project.viewer3d && project.cover && (
-        <section className="mx-auto mt-16 max-w-[1480px] px-5" aria-labelledby="viewer-title">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Podgląd 3D</p>
-          <h2 id="viewer-title" className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
-            Paletyzacja w pętli
-          </h2>
-          <p className="mt-3 max-w-3xl leading-relaxed text-muted">
-            Robot pobiera klocki z taśmociągu i układa je na palecie w dwóch warstwach, a potem rozładowuje
-            paletę na drugi taśmociąg — i tak w kółko. Scenę możesz swobodnie obracać: przeciągnij myszą lub
-            palcem, a po kliknięciu w scenę zbliżysz ją kółkiem myszy. Widok pokazuje uproszczony model CAD robota
-            z aplikacji sterującej, poruszany tą samą kinematyką (proste i odwrotne zadanie kinematyki).
-          </p>
-          <div className="mt-6">
-            <ArmViewerLoader fallbackSrc={project.cover.src} />
-          </div>
-          <p className="mt-3 text-sm text-subtle">
-            To animacja programu demonstracyjnego, a nie nagranie z fizycznego robota.
-          </p>
+        <section className="mx-auto mt-12 max-w-[1480px] px-5" aria-label="Wizualizacja 3D: robot wykonuje paletyzację">
+          <ArmViewerLoader fallbackSrc={project.cover.src} />
         </section>
       )}
 

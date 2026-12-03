@@ -17,7 +17,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             alt={project.cover.alt}
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-contain p-5 transition-transform duration-500 group-hover:scale-[1.03]"
+            className={`transition-transform duration-500 group-hover:scale-[1.03] ${project.cover.wide ? "object-cover" : "object-contain p-5"}`}
           />
         ) : (
           <CoverPlaceholder title={project.title} />
