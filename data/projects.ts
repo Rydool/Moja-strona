@@ -391,8 +391,8 @@ export const projects: Project[] = [
     cover: {
       src: `${KEY}/cover.webp`,
       alt: "Strona główna Keychain3D z animacją druku breloka warstwa po warstwie",
-      width: 1300,
-      height: 800,
+      width: 2600,
+      height: 1463,
       wide: true,
     },
     tags: ["React", "Three.js", "FastAPI", "Python", "OpenSCAD", "Claude API", "Druk 3D"],
