@@ -2,11 +2,34 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FiArrowUpRight, FiMail } from "react-icons/fi";
+import type { IconType } from "react-icons";
+import {
+  FiActivity,
+  FiArrowUpRight,
+  FiCheckCircle,
+  FiCpu,
+  FiFlag,
+  FiInfo,
+  FiMail,
+  FiMonitor,
+  FiShield,
+  FiTool,
+} from "react-icons/fi";
 import Gallery from "../../../components/Gallery";
 import ArmViewerLoader from "../../../components/viewer/ArmViewerLoader";
 import { BackLink, CoverPlaceholder, Tag } from "../../../components/ui";
-import { getProject, projects } from "../../../data/projects";
+import { getProject, projects, type SectionIcon } from "../../../data/projects";
+
+const ICONS: Record<SectionIcon, IconType> = {
+  info: FiInfo,
+  tool: FiTool,
+  cpu: FiCpu,
+  route: FiActivity,
+  monitor: FiMonitor,
+  shield: FiShield,
+  check: FiCheckCircle,
+  flag: FiFlag,
+};
 
 export const dynamicParams = false;
 
@@ -119,24 +142,58 @@ export default async function ProjectPage({
       {/* TREŚĆ */}
       <div className="mx-auto mt-16 grid max-w-6xl gap-14 px-5 lg:grid-cols-[1fr_320px]">
         <article className="min-w-0 space-y-14">
-          {project.sections?.map((s) => (
-            <section key={s.title}>
-              <h2 className="text-2xl font-semibold tracking-tight">{s.title}</h2>
-              <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
-                {s.paragraphs?.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
-              </div>
-              {s.bullets && (
-                <ul className="mt-5 space-y-3">
-                  {s.bullets.map((b) => (
-                    <li key={b.slice(0, 40)} className="flex gap-3 leading-relaxed text-muted">
-                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                      <span>{b}</span>
-                    </li>
+          {project.pillars && (
+            <div className="grid gap-4 sm:grid-cols-3">
+              {project.pillars.map((p, i) => (
+                <div key={p.title} className="rounded-2xl border border-line bg-card p-5">
+                  <p className="font-mono text-xs text-accent">0{i + 1}</p>
+                  <h3 className="mt-2 text-lg font-semibold tracking-tight">{p.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {project.sections?.map((s, n) => {
+            const Icon = s.icon ? ICONS[s.icon] : null;
+            return (
+              <section key={s.title} className="scroll-mt-24">
+                <div className="flex items-center gap-3">
+                  {Icon && (
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent/10 text-xl text-accent">
+                      <Icon />
+                    </span>
+                  )}
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
+                      {String(n + 1).padStart(2, "0")}
+                    </p>
+                    <h2 className="text-2xl font-semibold tracking-tight">{s.title}</h2>
+                  </div>
+                </div>
+                <div className="mt-5 space-y-4 leading-relaxed text-muted">
+                  {s.paragraphs?.map((p, i) => (
+                    <p key={p.slice(0, 40)} className={i === 0 ? "text-lg text-foreground/80" : "text-base"}>
+                      {p}
+                    </p>
                   ))}
-                </ul>
-              )}
-            </section>
-          ))}
+                </div>
+                {s.bullets && (
+                  <ul className="mt-6 grid gap-3 md:grid-cols-2">
+                    {s.bullets.map((b) => (
+                      <li
+                        key={b.slice(0, 40)}
+                        className="flex gap-3 rounded-xl border border-line bg-card p-4 text-[15px] leading-relaxed text-muted"
+                      >
+                        <FiCheckCircle className="mt-1 shrink-0 text-accent" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            );
+          })}
 
           {project.pending && (
             <section className="rounded-2xl border border-dashed border-slate-300 bg-card p-8">

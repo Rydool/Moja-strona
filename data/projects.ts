@@ -1,5 +1,8 @@
+export type SectionIcon = "info" | "tool" | "cpu" | "route" | "monitor" | "shield" | "check" | "flag";
+
 export type ProjectSection = {
   title: string;
+  icon?: SectionIcon;
   paragraphs?: string[];
   bullets?: string[];
 };
@@ -26,6 +29,8 @@ export type Project = {
   pending?: boolean;
   highlights?: { value: string; label: string }[];
   specs?: { label: string; value: string }[];
+  /** Trzy–cztery krótkie filary projektu nad opisem. */
+  pillars?: { title: string; text: string }[];
   sections?: ProjectSection[];
   gallery?: GalleryImage[];
   /** Pokazuje interaktywny podgląd 3D (paletyzacja) pod okładką. */
@@ -71,9 +76,24 @@ export const projects: Project[] = [
       { label: "A3 → środek nadgarstka", value: "207,5 mm" },
       { label: "Środek nadgarstka → TCP", value: "133,25 mm" },
     ],
+    pillars: [
+      {
+        title: "Mechanika",
+        text: "Konstrukcja własna, druk 3D, sześć osi z przekładniami redukcyjnymi i dwuszczękowy chwytak.",
+      },
+      {
+        title: "Elektronika",
+        text: "ESP32-S3 z firmware zgodnym z GRBL, silniki krokowe, krańcówki i serwo chwytaka.",
+      },
+      {
+        title: "Oprogramowanie",
+        text: "Panel w przeglądarce: kinematyka, planowanie ruchu, symulator i własny język programów.",
+      },
+    ],
     sections: [
       {
         title: "O projekcie",
+        icon: "info",
         paragraphs: [
           "Ramię zaprojektowałem od podstaw w CAD i wykonałem w technologii druku 3D. Każda z sześciu osi jest napędzana silnikiem krokowym przez przekładnię redukcyjną, a całością steruje mikrokontroler ESP32-S3 z firmware zgodnym z GRBL. Wymiary modelu kinematycznego pochodzą bezpośrednio ze złożenia CAD.",
           "Do obsługi robota napisałem własną aplikację webową — odpowiednik panelu operatorskiego robota przemysłowego. Łączy się z robotem przez USB (Web Serial), ma przygotowany transport Wi-Fi (WebSocket) i wbudowany symulator, dzięki któremu każdy program można sprawdzić bez fizycznego robota.",
@@ -82,6 +102,7 @@ export const projects: Project[] = [
       },
       {
         title: "Konstrukcja mechaniczna",
+        icon: "tool",
         paragraphs: [
           "Robot ma budowę zbliżoną do klasycznych robotów przemysłowych typu KUKA: obrotową karuzelę (A1), ramię (A2), przedramię (A3) i sferyczny nadgarstek (A4–A6). Oś A4 biegnie wzdłuż przedramienia, A5 jest równoległa do osi A2 i A3, a A6 pokrywa się z osią narzędzia. Dzięki przecięciu osi nadgarstka w jednym punkcie kinematykę odwrotną można rozwiązać analitycznie.",
         ],
@@ -94,6 +115,7 @@ export const projects: Project[] = [
       },
       {
         title: "Elektronika i firmware",
+        icon: "cpu",
         paragraphs: [
           "Sterownikiem jest płytka z ESP32-S3. Sześć osi robota jest mapowanych na osie maszyny X, Y, Z, A, B i C, przy czym 1 mm odpowiada 1° obrotu przegubu — dzięki temu standardowy firmware zgodny z GRBL steruje robotem tak jak zwykłą maszyną wieloosiową. Impulsy kroków generuje sprzętowo peryferium RMT mikrokontrolera.",
         ],
@@ -106,6 +128,7 @@ export const projects: Project[] = [
       },
       {
         title: "Kinematyka i planowanie ruchu",
+        icon: "route",
         paragraphs: [
           "Aplikacja liczy kinematykę prostą i odwrotną. Dla zadanej pozycji i orientacji końcówki znajduje do ośmiu rozwiązań (konfiguracje ramienia: przód/tył, łokieć góra/dół, nadgarstek dodatni/ujemny), odrzuca te, które łamią limity przegubów, i wybiera najbliższe bieżącej pozycji — dzięki temu ramię nie „przeskakuje” między konfiguracjami.",
         ],
@@ -119,6 +142,7 @@ export const projects: Project[] = [
       },
       {
         title: "Panel sterowania — aplikacja webowa",
+        icon: "monitor",
         paragraphs: [
           "Aplikacja napisana w TypeScript (Vite, three.js) obejmuje cały łańcuch: od kinematyki, przez planowanie trajektorii, po generowanie i strumieniowanie G-code do sterownika.",
         ],
@@ -133,6 +157,7 @@ export const projects: Project[] = [
       },
       {
         title: "Bezpieczeństwo",
+        icon: "shield",
         paragraphs: [
           "Panel ma kilka warstw zabezpieczeń na czas pierwszych prób na rzeczywistym robocie.",
         ],
@@ -146,6 +171,7 @@ export const projects: Project[] = [
       },
       {
         title: "Jakość oprogramowania",
+        icon: "check",
         bullets: [
           "410 testów jednostkowych (Vitest) i 38 testów przeglądarkowych (Playwright).",
           "Ciągła integracja w GitHub Actions — typy, testy i build przy każdej zmianie.",
@@ -153,20 +179,63 @@ export const projects: Project[] = [
         ],
       },
       {
-        title: "Podgląd 3D na tej stronie",
-        paragraphs: [
-          "Interaktywna scena powyżej korzysta z tego samego modelu robota (zredukowane siatki CAD) i tej samej kinematyki (FK i IK), co symulator w panelu sterowania. Klocki mają 24 mm, bo tyle pozwala rozwarcie szczęk chwytaka (29,9 mm). Program demonstracyjny to paletyzacja: robot pobiera klocek z taśmociągu, dojeżdża do niego ruchem PTP, opuszcza się ruchem LIN, zamyka chwytak, unosi klocek i przenosi go nad paletę, gdzie układa go w dwóch warstwach po cztery sztuki. Następnie rozładowuje paletę klocek po klocku na drugi taśmociąg, który odwozi je do pojemnika.",
-          "To animacja zaplanowana w tej samej konwencji co programy panelu — nie nagranie z fizycznego robota.",
-        ],
-      },
-      {
         title: "Stan prac",
+        icon: "flag",
         paragraphs: [
           "Panel sterowania jest gotowy i przetestowany na symulatorze. Robot jest w fazie uruchamiania — trwają pierwsze testy poszczególnych osi na rzeczywistym sprzęcie.",
         ],
       },
     ],
     gallery: [
+      {
+        src: `${ARM}/cad-podstawa.webp`,
+        alt: "Podstawa ramienia (oś A1), widok z góry",
+        caption: "Podstawa osi A1: korpus na płycie montażowej, widoczne śruby mocujące i łożyskowanie wału.",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: `${ARM}/cad-karuzela.webp`,
+        alt: "Karuzela osi A1 od środka",
+        caption: "Człon obrotowy osi A1 od środka: przekładnia pasowa (pasek zębaty) prowadzi napęd do osi A2.",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: `${ARM}/cad-ramie.webp`,
+        alt: "Wnętrze członu ramienia",
+        caption: "Wnętrze członu z przekładnią na sworzniach i elementami mocującymi.",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: `${ARM}/cad-silnik-gora.webp`,
+        alt: "Silnik krokowy z przekładnią, widok z góry",
+        caption: "Silnik krokowy z przekładnią w obudowie: widok z góry na wiązkę, płytkę i mocowania.",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: `${ARM}/cad-silnik-bok.webp`,
+        alt: "Silnik krokowy z przekładnią, widok z boku",
+        caption: "Ten sam zespół napędowy z boku: śruby ściągające i obudowa przekładni.",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: `${ARM}/cad-przekladnia.webp`,
+        alt: "Przekładnia planetarna",
+        caption: "Przekładnia planetarna: koło słoneczne, trzy satelity i wieniec.",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: `${ARM}/cad-chwytak.webp`,
+        alt: "Chwytak",
+        caption: "Chwytak z dwiema szczękami na prowadnicach.",
+        width: 1600,
+        height: 900,
+      },
       {
         src: `${ARM}/panel-overview.png`,
         alt: "Widok główny panelu sterowania",

@@ -16,7 +16,7 @@ type V3 = [number, number, number];
 
 // ── Układ stanowiska ──────────────────────────────────────────────
 const BLOCK = 24; // krawędź klocka (szczęki chwytaka otwierają się na 29,9 mm)
-const GZ = 4; // czubki palców schodzą 4 mm poniżej dolnej krawędzi uchwytu
+const GZ = 8; // czubki szczęk 8 mm nad spodem klocka: korpus chwytaka (17 mm nad czubkami) zostaje nad jego wierzchem
 const BELT_Z = 66; // wysokość powierzchni taśmy
 const HOVER_Z = 140; // wysokość przejazdów TCP
 const IN_X = -240;
@@ -28,10 +28,10 @@ const IN_END_Y = 130;
 const OUT_END_Y = -350;
 const PALLET = { x: 0, y: 250, h: 14 };
 const SLOT_OFF: [number, number][] = [
-  [-15, -15],
-  [15, -15],
-  [15, 15],
-  [-15, 15],
+  [-30, -30],
+  [30, -30],
+  [30, 30],
+  [-30, 30],
 ];
 const PER_LAYER = SLOT_OFF.length;
 const LAYERS = 2;
@@ -380,8 +380,8 @@ export class ArmScene {
     // paleta
     const pal = new THREE.Group();
     pal.position.set(PALLET.x, PALLET.y, 0);
-    for (const x of [-32, 0, 32]) pal.add(this.box(14, 84, 6, x, 0, 3, 0x9c7447, 0.9, 0));
-    for (const y of [-31, -10.5, 10.5, 31]) pal.add(this.box(84, 16, 8, 0, y, 10, 0xb88a5a, 0.9, 0));
+    for (const x of [-56, 0, 56]) pal.add(this.box(16, 140, 6, x, 0, 3, 0x9c7447, 0.9, 0));
+    for (const y of [-52, -17, 17, 52]) pal.add(this.box(140, 24, 8, 0, y, 10, 0xb88a5a, 0.9, 0));
     add(pal);
 
     // pojemnik odbiorczy na końcu taśmy wyjściowej
@@ -472,7 +472,7 @@ export class ArmScene {
     const BLACK = 0x1b1d21;
     const parts = [
       { file: "axis1", frame: 0, color: 0x0e0f12 },
-      { file: "axis2", frame: 1, color: CREAM },
+      { file: "axis2", frame: 1, color: 0x0e0f12 },
       { file: "axis3", frame: 2, color: CREAM },
       { file: "axis4", frame: 3, color: CREAM },
       { file: "axis5", frame: 4, color: CREAM },
