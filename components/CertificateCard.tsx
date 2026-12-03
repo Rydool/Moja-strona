@@ -6,17 +6,17 @@ import type { Certificate } from "../data/certificates";
 export default function CertificateCard({ cert }: { cert: Certificate }) {
   const inner = (
     <>
-      <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-slate-50">
-        <Image
-          src={cert.image}
-          alt={`Certyfikat ${cert.title}`}
-          fill
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className={`object-contain p-4 transition-transform duration-500 ${
-            cert.placeholder ? "opacity-40" : "group-hover:scale-[1.03]"
-          }`}
-        />
-      </div>
+      {cert.image && (
+        <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-slate-50">
+          <Image
+            src={cert.image}
+            alt={`Certyfikat ${cert.title}`}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </div>
+      )}
       <div className="flex items-start gap-3 p-5">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-accent-soft text-accent">
           <FiAward />
