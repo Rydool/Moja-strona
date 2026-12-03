@@ -1,102 +1,213 @@
-"use client";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { FiArrowUpRight, FiMail } from "react-icons/fi";
+import Gallery from "../../../components/Gallery";
+import { BackLink, CoverPlaceholder, Tag } from "../../../components/ui";
+import { getProject, projects } from "../../../data/projects";
 
-import Navbar from "../../../components/Navbar";
-import { notFound, useRouter, useSearchParams } from "next/navigation";
-import { use } from "react";
+export const dynamicParams = false;
 
-type Project = {
-  title: string;
-  description: string;
-  images: string[];
-};
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
 
-const projects: Record<string, Project> = {
-  "ramie-robotyczne": {
-    title: "Ramię robotyczne",
-    description: `
-      Szczegółowy opis ramienia robotycznego.
-      Tu dodasz zdjęcia, film, modele CAD, proces projektowania itd.
-    `,
-    images: ["/robot.jpg"],
-  },
-
-  cnc: {
-    title: "Frezarka CNC",
-    description: `
-      Pełny opis budowy frezarki CNC, elektroniki, sterowania,
-      zdjęcia, film z działania, schematy itd.
-    `,
-    images: ["/frezarka.jpg"],
-  },
-
-  "przekladnia-cykloidalna": {
-    title: "Przekładnia cykloidalna",
-    description: `
-      Dokładny opis przekładni cykloidalnej, obliczenia,
-      modele CAD, testy wytrzymałościowe, zdjęcia itd.
-    `,
-    images: ["/przekladnia.jpg"],
-  },
-  
-  "modul-analizy-gleby": {
-    title: "Moduł analizy gleby",
-    description: `
-      Moduł opracowany na potrzeby łazika Legendary Rover.
-      Został wykorzystany w jednej z misji podczas zawodów Tottori Rover Challenge 2026 w Japonii.
-      Jego zadaniem było zbadanie gęstości próbki pobranego materiału.
-    `,
-    images: ["/soil-module.jpg"],
-  },
-};
-
-export default function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = use(params);
-  const router = useRouter();
-  const search = useSearchParams();
-
-  const project = projects[slug];
-  if (!project) return notFound();
-
-  // 🔥 LOGIKA POWROTU
-  const from = search.get("from");
-
-  let backTarget = "/#projects"; // domyślnie strona główna
-
-  if (from === "portfolio") {
-    backTarget = "/portfolio";
-  } else if (from?.startsWith("post-")) {
-    backTarget = "/portfolio"; // wejście z posta → wracamy do portfolio
-  }
-
-  const goBack = () => {
-    router.push(backTarget);
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) return {};
+  return {
+    title: project.title,
+    description: project.summary,
+    openGraph: project.cover ? { images: [project.cover.src] } : undefined,
   };
+}
+
+export default async function ProjectPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) notFound();
+
+  const others = projects.filter((p) => p.slug !== project.slug);
 
   return (
-    <>
-      <Navbar />
+    <main className="pb-24 pt-28">
+      {/* NAGŁÓWEK */}
+      <header className="mx-auto max-w-6xl px-5">
+        <BackLink href="/portfolio" label="Portfolio" />
+        <div className="mt-8 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+          <div>
+            {project.status && (
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+                {project.status}
+              </p>
+            )}
+            <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
+              {project.title}
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{project.summary}</p>
+            <div className="mt-6 flex flex-wrap gap-1.5">
+              {project.tags.map((t) => (
+                <Tag key={t}>{t}</Tag>
+              ))}
+            </div>
+          </div>
 
-      <main className="pt-24 max-w-4xl mx-auto p-4 space-y-8 relative">
-
-        <button
-          onClick={goBack}
-          className="fixed top-20 right-6 z-[9999] text-4xl font-bold text-gray-700 hover:text-black"
-        >
-          ×
-        </button>
-
-        <h1 className="text-4xl font-bold">{project.title}</h1>
-
-        <p className="text-gray-700 whitespace-pre-line">
-          {project.description}
-        </p>
-
-        <div className="grid md:grid-cols-2 gap-4">
-          {project.images.map((src, i) => (
-            <img key={i} src={src} className="rounded-lg shadow" />
-          ))}
+          {project.highlights && (
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
+              {project.highlights.map((h) => (
+                <div key={h.label} className="bg-card p-5">
+                  <dt className="text-xl font-semibold tracking-tight">{h.value}</dt>
+                  <dd className="mt-1 text-sm text-muted">{h.label}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
-      </main>
-    </>
+      </header>
+
+      {/* OKŁADKA */}
+      <div className="mx-auto mt-12 max-w-6xl px-5">
+        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-line bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef0f3_55%,#dfe3e8_100%)]">
+          {project.cover ? (
+            <Image
+              src={project.cover.src}
+              alt={project.cover.alt}
+              fill
+              priority
+              sizes="(min-width: 1152px) 1152px, 100vw"
+              className="object-contain p-6 md:p-10"
+            />
+          ) : (
+            <CoverPlaceholder title={project.title} />
+          )}
+        </div>
+      </div>
+
+      {/* TREŚĆ */}
+      <div className="mx-auto mt-16 grid max-w-6xl gap-14 px-5 lg:grid-cols-[1fr_320px]">
+        <article className="min-w-0 space-y-14">
+          {project.sections?.map((s) => (
+            <section key={s.title}>
+              <h2 className="text-2xl font-semibold tracking-tight">{s.title}</h2>
+              <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
+                {s.paragraphs?.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
+              </div>
+              {s.bullets && (
+                <ul className="mt-5 space-y-3">
+                  {s.bullets.map((b) => (
+                    <li key={b.slice(0, 40)} className="flex gap-3 leading-relaxed text-muted">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+
+          {project.pending && (
+            <section className="rounded-2xl border border-dashed border-slate-300 bg-card p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-subtle">
+                Opis w przygotowaniu
+              </p>
+              <p className="mt-3 leading-relaxed text-muted">
+                Pełny opis projektu, zdjęcia i szczegóły techniczne pojawią się wkrótce. Jeśli
+                chcesz dowiedzieć się więcej już teraz — napisz do mnie.
+              </p>
+              <Link
+                href="/#contact"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-medium hover:text-accent"
+              >
+                <FiMail /> Kontakt
+              </Link>
+            </section>
+          )}
+
+          {project.gallery && project.gallery.length > 0 && (
+            <section>
+              <h2 className="text-2xl font-semibold tracking-tight">Galeria</h2>
+              <div className="mt-6">
+                <Gallery images={project.gallery} />
+              </div>
+            </section>
+          )}
+        </article>
+
+        <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          {project.specs && (
+            <div className="rounded-2xl border border-line bg-card p-6">
+              <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-subtle">
+                Dane techniczne
+              </h2>
+              <dl className="mt-4 divide-y divide-line text-sm">
+                {project.specs.map((s) => (
+                  <div key={s.label} className="flex flex-col gap-0.5 py-3 first:pt-0 last:pb-0">
+                    <dt className="text-subtle">{s.label}</dt>
+                    <dd className="font-medium text-foreground">{s.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+
+          {project.links && (
+            <div className="rounded-2xl border border-line bg-card p-6">
+              <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-subtle">Linki</h2>
+              <ul className="mt-4 space-y-2">
+                {project.links.map((l) => (
+                  <li key={l.href}>
+                    {l.external ? (
+                      <a
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium hover:text-accent"
+                      >
+                        {l.label} <FiArrowUpRight />
+                      </a>
+                    ) : (
+                      <Link
+                        href={l.href}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium hover:text-accent"
+                      >
+                        {l.label} <FiArrowUpRight />
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="rounded-2xl border border-line bg-card p-6">
+            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-subtle">
+              Inne projekty
+            </h2>
+            <ul className="mt-4 space-y-2">
+              {others.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/portfolio/${p.slug}`}
+                    className="text-sm font-medium hover:text-accent"
+                  >
+                    {p.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </main>
   );
 }

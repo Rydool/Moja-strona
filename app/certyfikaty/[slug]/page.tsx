@@ -1,69 +1,89 @@
-"use client";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { FiDownload, FiExternalLink } from "react-icons/fi";
+import { BackLink } from "../../../components/ui";
+import { certificates, getCertificate } from "../../../data/certificates";
 
-import Navbar from "../../../components/Navbar";
-import { notFound, useRouter, useSearchParams } from "next/navigation";
-import { use } from "react";
+export const dynamicParams = false;
 
-type Certificate = {
-  title: string;
-  description: string;
-  image: string;
-};
+export function generateStaticParams() {
+  return certificates.map((c) => ({ slug: c.slug }));
+}
 
-// 🔥 Slug obsługuje TYLKO certyfikaty, które NIE mają własnych stron
-const certificates: Record<string, Certificate> = {
-  // Przykład przyszłego certyfikatu:
-  // "nowy-cert": {
-  //   title: "Nowy certyfikat",
-  //   description: "Opis nowego certyfikatu.",
-  //   image: "/certyfikaty-files/placeholder.jpg",
-  // },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const cert = getCertificate(slug);
+  if (!cert) return {};
+  return { title: `Certyfikat ${cert.title}`, description: cert.description };
+}
 
-export default function CertificatePage({
+export default async function CertificatePage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = use(params);
-  const router = useRouter();
-  const search = useSearchParams();
-
-  const cert = certificates[slug];
-  if (!cert) return notFound(); // jeśli nie ma w slug → 404 (i dobrze)
-
-  const backTarget =
-    search.get("from") === "all" ? "/certyfikaty" : "/#certificates";
-
-  const goBack = () => {
-    router.push(backTarget);
-  };
+  const { slug } = await params;
+  const cert = getCertificate(slug);
+  if (!cert) notFound();
 
   return (
-    <>
-      <Navbar />
+    <main className="mx-auto max-w-4xl px-5 pb-24 pt-28">
+      <BackLink href="/certyfikaty" label="Wszystkie certyfikaty" />
 
-      {/* X */}
-      <button
-        onClick={goBack}
-        className="fixed top-20 right-6 z-[9999] text-4xl font-bold text-gray-700 hover:text-black"
-      >
-        ×
-      </button>
+      <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Certyfikat</p>
+          <h1 className="mt-3 text-4xl font-semibold tracking-tight">{cert.title}</h1>
+          <p className="mt-3 text-lg text-muted">{cert.description}</p>
+        </div>
+        {cert.pdf && (
+          <div className="flex gap-3">
+            <a
+              href={cert.pdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent"
+            >
+              <FiExternalLink /> Otwórz PDF
+            </a>
+            <a
+              href={cert.pdf}
+              download
+              className="inline-flex items-center gap-2 rounded-lg border border-line bg-card px-4 py-2.5 text-sm font-medium transition-colors hover:border-foreground"
+            >
+              <FiDownload /> Pobierz
+            </a>
+          </div>
+        )}
+      </div>
 
-      <main className="pt-24 max-w-4xl mx-auto p-4 space-y-8">
-        <h1 className="text-4xl font-bold">{cert.title}</h1>
-
-        <p className="text-gray-700 whitespace-pre-line">
-          {cert.description}
-        </p>
-
-        <img
-          src={cert.image}
-          alt={cert.title}
-          className="rounded-lg shadow-lg mt-6"
-        />
-      </main>
-    </>
+      {cert.placeholder ? (
+        <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-card p-10 text-center text-muted">
+          Tu pojawi się kolejny certyfikat.
+        </div>
+      ) : (
+        <a
+          href={cert.pdf ?? cert.image}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-10 block overflow-hidden rounded-2xl border border-line bg-card p-4 shadow-sm transition-shadow hover:shadow-lg"
+        >
+          <Image
+            src={cert.image}
+            alt={`Certyfikat ${cert.title}`}
+            width={1112}
+            height={1567}
+            sizes="(min-width: 768px) 672px, 100vw"
+            className="mx-auto h-auto w-full max-w-2xl rounded-lg"
+            priority
+          />
+        </a>
+      )}
+    </main>
   );
 }

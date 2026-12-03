@@ -1,35 +1,46 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { FiAward } from "react-icons/fi";
+import type { Certificate } from "../data/certificates";
 
-import { FaCertificate } from "react-icons/fa";
+export default function CertificateCard({ cert }: { cert: Certificate }) {
+  const inner = (
+    <>
+      <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-slate-50">
+        <Image
+          src={cert.image}
+          alt={`Certyfikat ${cert.title}`}
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className={`object-contain p-4 transition-transform duration-500 ${
+            cert.placeholder ? "opacity-40" : "group-hover:scale-[1.03]"
+          }`}
+        />
+      </div>
+      <div className="flex items-start gap-3 p-5">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-accent-soft text-accent">
+          <FiAward />
+        </span>
+        <div>
+          <h3 className="font-semibold tracking-tight">{cert.title}</h3>
+          <p className="mt-0.5 text-sm text-muted">{cert.description}</p>
+        </div>
+      </div>
+    </>
+  );
 
-interface CertificateCardProps {
-  title: string;
-  description: string;
-  link?: string;
-  image?: string;
-}
+  const base = "group block overflow-hidden rounded-2xl border bg-card transition-all";
 
-export default function CertificateCard({ title, description, link, image }: CertificateCardProps) {
-  const Wrapper = link ? "a" : "div";
+  if (cert.placeholder) {
+    return <div className={`${base} border-dashed border-slate-300`}>{inner}</div>;
+  }
 
   return (
-    <Wrapper href={link} className="block">
-      <div className="bg-card shadow-sm rounded-xl p-6 hover:shadow-md transition-shadow cursor-pointer fade-in">
-        <div className="flex items-center mb-2 space-x-2">
-          <FaCertificate className="text-green-500" />
-          <h3 className="font-semibold text-xl">{title}</h3>
-        </div>
-
-        <p className="mb-4">{description}</p>
-
-        {image && (
-          <img
-            src={image}
-            alt={title}
-            className="rounded-lg mt-4 w-full object-contain max-h-64"
-          />
-        )}
-      </div>
-    </Wrapper>
+    <Link
+      href={`/certyfikaty/${cert.slug}`}
+      className={`${base} border-line hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-200/60`}
+    >
+      {inner}
+    </Link>
   );
 }

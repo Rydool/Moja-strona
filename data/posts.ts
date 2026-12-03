@@ -22,17 +22,13 @@ Opracowałem moduł analizy gleby, który został wykorzystany w jednej z misji.
 Jego zadaniem było zbadanie gęstości próbki pobranego materiału.
 
 Więcej o module, który przygotowałem:
-<a href="/portfolio/modul-analizy-gleby?from=post-1"
-   style="font-size: 1.05rem; color: #333; font-weight: 600; text-decoration: underline; display: inline-block; margin-bottom: 4px;">
+<a href="/portfolio/modul-analizy-gleby?from=post-1">
   Moduł analizy gleby
 </a>
-<a href="https://legendary.prz.edu.pl/" target="_blank"
-   style="font-size: 1.05rem; color: #333; font-weight: 600; text-decoration: underline; display: inline-block; margin-bottom: 4px;">
+<a href="https://legendary.prz.edu.pl/" target="_blank" rel="noopener noreferrer">
   Strona Legendary Rover
 </a>
-<a href="https://b86c96fe-cbec-47d7-b89b-7c4b4d3fdd26.filesusr.com/ugd/de35c0_b6d4987f5d524062905eccded0635705.pdf"
-   target="_blank"
-   style="font-size: 1.05rem; color: #333; font-weight: 600; text-decoration: underline; display: inline-block; margin-bottom: 4px;">
+<a href="https://b86c96fe-cbec-47d7-b89b-7c4b4d3fdd26.filesusr.com/ugd/de35c0_b6d4987f5d524062905eccded0635705.pdf" target="_blank" rel="noopener noreferrer">
   Wyniki
 </a>
 
@@ -47,13 +43,10 @@ Więcej o module, który przygotowałem:
     date: "2026-03-22",
     content: `
 Test
-<a href="https://legendary.prz.edu.pl/" target="_blank"
-   style="font-size: 1.05rem; color: #333; font-weight: 600; text-decoration: underline; display: inline-block; margin-bottom: 4px;">
+<a href="https://legendary.prz.edu.pl/" target="_blank" rel="noopener noreferrer">
   Strona Legendary Rover
 </a>
-<a href="https://b86c96fe-cbec-47d7-b89b-7c4b4d3fdd26.filesusr.com/ugd/de35c0_b6d4987f5d524062905eccded0635705.pdf"
-   target="_blank"
-   style="font-size: 1.05rem; color: #333; font-weight: 600; text-decoration: underline; display: inline-block; margin-bottom: 4px;">
+<a href="https://b86c96fe-cbec-47d7-b89b-7c4b4d3fdd26.filesusr.com/ugd/de35c0_b6d4987f5d524062905eccded0635705.pdf" target="_blank" rel="noopener noreferrer">
   Wyniki
 </a>
 

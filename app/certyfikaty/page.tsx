@@ -1,80 +1,28 @@
-"use client";
-
-import Navbar from "../../components/Navbar";
+import type { Metadata } from "next";
 import CertificateCard from "../../components/CertificateCard";
-import { useRouter } from "next/navigation";
+import { BackLink, SectionHeading } from "../../components/ui";
+import { certificates } from "../../data/certificates";
 
-export default function AllCertificates() {
-  const router = useRouter();
+export const metadata: Metadata = {
+  title: "Certyfikaty",
+  description: "Kwalifikacje zawodowe, uprawnienia i certyfikaty językowe.",
+};
 
-  const goBack = () => {
-    router.push("/#certificates");
-  };
-
+export default function CertificatesPage() {
   return (
-    <>
-      <Navbar />
-
-      {/* X w prawym górnym rogu */}
-      <button
-        onClick={goBack}
-        className="fixed top-20 right-6 z-[9999] text-4xl font-bold text-gray-700 hover:text-black"
-      >
-        ×
-      </button>
-
-      <main className="pt-24 max-w-6xl mx-auto p-4 space-y-12">
-
-        <h1 className="text-4xl font-bold text-gray-800 mb-8 text-center">
-          Wszystkie certyfikaty
-        </h1>
-
-        <div className="grid md:grid-cols-2 gap-8">
-
-          <CertificateCard
-            title="ELM.06"
-            description="Montaż i konserwacja instalacji elektrycznych"
-            link="/certyfikaty/elm06?from=all"
-            image="/certyfikaty-files/elm06-big.jpg"
-          />
-
-          <CertificateCard
-            title="ELM.03"
-            description="Obsługa układów automatyki przemysłowej"
-            link="/certyfikaty/elm03?from=all"
-            image="/certyfikaty-files/elm03-big.jpg"
-          />
-
-          <CertificateCard
-            title="SEP"
-            description="Uprawnienia elektryczne"
-            link="/certyfikaty/sep?from=all"
-            image="/certyfikaty-files/sep.jpg"
-          />
-
-          <CertificateCard
-            title="TOEIC C1"
-            description="Zaawansowana znajomość języka angielskiego"
-            link="/certyfikaty/toeic?from=all"
-            image="/certyfikaty-files/toeic.jpg"
-          />
-
-          <CertificateCard
-            title="Służba Informacyjna"
-            description="Zaświadczenie o ukończeniu kursu"
-            link="/certyfikaty/sinf?from=all"
-            image="/certyfikaty-files/sinf.jpg"
-          />
-
-          <CertificateCard
-            title="Wkrótce"
-            description="Miejsce na przyszły certyfikat"
-            link="/certyfikaty/placeholder?from=all"
-            image="/certyfikaty-files/placeholder.jpg"
-          />
-
-        </div>
-      </main>
-    </>
+    <main className="mx-auto max-w-6xl px-5 pb-24 pt-28">
+      <BackLink href="/#certificates" label="Strona główna" />
+      <SectionHeading
+        eyebrow="Certyfikaty"
+        title="Wszystkie certyfikaty"
+        lead="Kwalifikacje zawodowe, uprawnienia i certyfikaty językowe. Kliknij kartę, aby zobaczyć dokument."
+        className="mt-8"
+      />
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {certificates.map((c) => (
+          <CertificateCard key={c.slug} cert={c} />
+        ))}
+      </div>
+    </main>
   );
 }
