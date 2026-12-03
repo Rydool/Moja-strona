@@ -424,11 +424,11 @@ export const projects: Project[] = [
         ],
         figures: [
           {
-            src: `${KEY}/generator.webp`,
-            alt: "Generator Keychain3D: czat z agentem AI po lewej, podgląd 3D breloka z napisem po prawej",
-            caption: "Generator: rozmowa z agentem po lewej, model 3D z wymiarami w milimetrach po prawej.",
-            width: 1300,
-            height: 748,
+            src: `${KEY}/kot.webp`,
+            alt: "Model 3D zawieszki w kształcie kota z napisem Mruczek, wygenerowany w Keychain3D",
+            caption: "Przykład z generatora: zawieszka w kształcie kota z uszami, wąsami, otworem na kółko i napisem. Opis: „zawieszka w kształcie siedzącego kota z napisem Mruczek na podstawce”.",
+            width: 1160,
+            height: 640,
             wide: true,
           },
         ],
@@ -440,15 +440,6 @@ export const projects: Project[] = [
           "Opisujesz brelok: kształt, rozmiar, napis.",
           "Agent AI projektuje model jako kod OpenSCAD, a przeglądarka zamienia go w model 3D w około sekundę.",
           "Poprawiasz model rozmową, aż będzie dobry, i pobierasz plik STL.",
-        ],
-        figures: [
-          {
-            src: `${KEY}/start.webp`,
-            alt: "Generator Keychain3D przed pierwszym opisem: prosty prostopadłościan jako model startowy",
-            caption: "Stan początkowy: model startowy, pole czatu i licznik pozostałych tokenów.",
-            width: 1300,
-            height: 748,
-          },
         ],
       },
       {
@@ -470,16 +461,6 @@ export const projects: Project[] = [
         paragraphs: [
           "Zalogowany użytkownik ma archiwum projektów z miniaturami. Każdy brelok zachowuje historię rozmowy i kolejne wersje modelu, do których można wrócić, pobrać STL albo kontynuować edycję.",
           "Korzystanie z agenta AI jest ograniczone limitem tokenów przypisanym do konta.",
-        ],
-        figures: [
-          {
-            src: `${KEY}/archiwum.webp`,
-            alt: "Archiwum Keychain3D: widok projektu z listą wersji i historią rozmowy",
-            caption: "Archiwum: wersje modelu, historia rozmowy i akcje: edycja, pobranie STL, usunięcie.",
-            width: 1300,
-            height: 748,
-            wide: true,
-          },
         ],
       },
       {
