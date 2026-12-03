@@ -14,7 +14,7 @@ export const certificates: Certificate[] = [
   {
     slug: "elm06",
     title: "ELM.06",
-    description: "Montaż i konserwacja instalacji elektrycznych",
+    description: "Eksploatacja i programowanie urządzeń i systemów mechatronicznych",
     image: "/certyfikaty-files/elm06-big.jpg",
     pdf: "/certyfikaty-files/elm06.pdf",
     featured: true,
@@ -22,7 +22,7 @@ export const certificates: Certificate[] = [
   {
     slug: "elm03",
     title: "ELM.03",
-    description: "Obsługa układów automatyki przemysłowej",
+    description: "Montaż, uruchamianie i konserwacja urządzeń i systemów mechatronicznych",
     image: "/certyfikaty-files/elm03-big.jpg",
     pdf: "/certyfikaty-files/elm03.pdf",
     featured: true,

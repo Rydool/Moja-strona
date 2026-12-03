@@ -47,6 +47,7 @@ export type Project = {
 
 const ARM = "/projekty/ramie-robotyczne";
 const GEAR = "/projekty/przekladnia-cykloidalna";
+const KEY = "/projekty/keychain3d";
 
 export const projects: Project[] = [
   {
@@ -381,6 +382,116 @@ export const projects: Project[] = [
       },
     ],
     links: [{ label: "Użyta w projekcie: Ramię robotyczne 6-DOF", href: "/portfolio/ramie-robotyczne" }],
+  },
+  {
+    slug: "keychain3d",
+    title: "Keychain3D",
+    summary:
+      "Aplikacja webowa, w której opisujesz brelok słowami, a agent AI projektuje model 3D gotowy do druku. Podgląd w przeglądarce, poprawki rozmową, eksport STL.",
+    cover: {
+      src: `${KEY}/cover.webp`,
+      alt: "Strona główna Keychain3D z animacją druku breloka warstwa po warstwie",
+      width: 1300,
+      height: 800,
+      wide: true,
+    },
+    tags: ["React", "Three.js", "FastAPI", "Python", "OpenSCAD", "Claude API", "Druk 3D"],
+    featured: true,
+    status: "Działa online",
+    highlights: [
+      { value: "~1 s", label: "od kodu do podglądu 3D" },
+      { value: "STL", label: "gotowy do druku FDM" },
+    ],
+    specs: [
+      { label: "Typ", value: "aplikacja webowa (full-stack)" },
+      { label: "Frontend", value: "React, Vite, Tailwind, Three.js" },
+      { label: "Backend", value: "FastAPI (Python)" },
+      { label: "AI", value: "czat z modelem przez Anthropic API" },
+      { label: "Modele", value: "kod OpenSCAD, eksport STL" },
+      { label: "Konta", value: "logowanie, archiwum, limit tokenów" },
+    ],
+    pillars: [
+      { title: "Projekt z opisu", text: "Wpisujesz, jaki ma być brelok. Agent AI pisze model jako kod OpenSCAD." },
+      { title: "Podgląd na żywo", text: "Przeglądarka zamienia kod w bryłę 3D w około sekundę, z podziałką w milimetrach." },
+      { title: "Gotowe do druku", text: "Modele uwzględniają ograniczenia druku FDM. Pobierasz plik STL jednym kliknięciem." },
+    ],
+    sections: [
+      {
+        title: "O projekcie",
+        icon: "info",
+        paragraphs: [
+          "Keychain3D zamienia opis w model 3D breloka, który można wydrukować. Nie trzeba znać programu CAD: piszesz na przykład „okrągła zawieszka z napisem Natalia” i po chwili widzisz bryłę w przeglądarce.",
+          "Pod spodem agent AI generuje kod OpenSCAD, czyli parametryczny opis bryły, a przeglądarka renderuje go w Three.js. Dzięki temu poprawki to zwykła rozmowa („pogrub napis”, „dodaj otwór na kółko”), a każda wersja zostaje zapisana.",
+        ],
+        figures: [
+          {
+            src: `${KEY}/generator.webp`,
+            alt: "Generator Keychain3D: czat z agentem AI po lewej, podgląd 3D breloka z napisem po prawej",
+            caption: "Generator: rozmowa z agentem po lewej, model 3D z wymiarami w milimetrach po prawej.",
+            width: 1300,
+            height: 748,
+            wide: true,
+          },
+        ],
+      },
+      {
+        title: "Jak to działa",
+        icon: "route",
+        bullets: [
+          "Opisujesz brelok: kształt, rozmiar, napis.",
+          "Agent AI projektuje model jako kod OpenSCAD, a przeglądarka zamienia go w model 3D w około sekundę.",
+          "Poprawiasz model rozmową, aż będzie dobry, i pobierasz plik STL.",
+        ],
+        figures: [
+          {
+            src: `${KEY}/start.webp`,
+            alt: "Generator Keychain3D przed pierwszym opisem: prosty prostopadłościan jako model startowy",
+            caption: "Stan początkowy: model startowy, pole czatu i licznik pozostałych tokenów.",
+            width: 1300,
+            height: 748,
+          },
+        ],
+      },
+      {
+        title: "Podgląd i narzędzia",
+        icon: "monitor",
+        paragraphs: [
+          "Podgląd 3D to własna scena w Three.js: obracanie, przybliżanie, linijki w milimetrach na osiach X, Y i Z oraz siatka pomocnicza. Można przełączać linijki, krawędzie i kolory wysokości, które pokazują warstwy modelu.",
+        ],
+        bullets: [
+          "Wymiary modelu widoczne na bieżąco (X, Y, Z w mm).",
+          "Projekty dopasowane do ograniczeń druku FDM.",
+          "Pobranie pliku STL jednym kliknięciem.",
+          "Przykładowe opisy na start.",
+        ],
+      },
+      {
+        title: "Archiwum i konta",
+        icon: "check",
+        paragraphs: [
+          "Zalogowany użytkownik ma archiwum projektów z miniaturami. Każdy brelok zachowuje historię rozmowy i kolejne wersje modelu, do których można wrócić, pobrać STL albo kontynuować edycję.",
+          "Korzystanie z agenta AI jest ograniczone limitem tokenów przypisanym do konta.",
+        ],
+        figures: [
+          {
+            src: `${KEY}/archiwum.webp`,
+            alt: "Archiwum Keychain3D: widok projektu z listą wersji i historią rozmowy",
+            caption: "Archiwum: wersje modelu, historia rozmowy i akcje: edycja, pobranie STL, usunięcie.",
+            width: 1300,
+            height: 748,
+            wide: true,
+          },
+        ],
+      },
+      {
+        title: "Technologia",
+        icon: "cpu",
+        paragraphs: [
+          "Frontend: React, Vite, Tailwind i Three.js. Backend: FastAPI w Pythonie, który obsługuje konta, archiwum, wysyłanie maili i czat z modelem przez Anthropic API. Zachowanie agenta określa osobny prompt systemowy.",
+        ],
+      },
+    ],
+    links: [{ label: "Otwórz aplikację", href: "https://brelok3d.vercel.app/", external: true }],
   },
   {
     slug: "modul-analizy-gleby",

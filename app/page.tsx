@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiAward } from "react-icons/fi";
 import ProjectCard from "../components/ProjectCard";
-import CertificateCard from "../components/CertificateCard";
 import { ButtonLink, SectionHeading, Tag } from "../components/ui";
 import { education, experience, skills, type TimelineItem } from "../data/profile";
 import { projects } from "../data/projects";
@@ -16,7 +15,7 @@ const facts = [
 
 export default function Home() {
   const [flagship, ...otherProjects] = projects;
-  const featuredCerts = certificates.filter((c) => c.featured);
+  const listedCerts = certificates.filter((c) => !c.placeholder);
 
   return (
     <main>
@@ -222,11 +221,24 @@ export default function Home() {
             <FiArrowRight className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          {featuredCerts.map((c) => (
-            <CertificateCard key={c.slug} cert={c} />
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {listedCerts.map((c) => (
+            <li key={c.slug}>
+              <Link
+                href={`/certyfikaty/${c.slug}`}
+                className="group flex h-full items-start gap-4 rounded-2xl border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-200/60"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-lg text-accent">
+                  <FiAward />
+                </span>
+                <span>
+                  <span className="block font-semibold tracking-tight">{c.title}</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-muted">{c.description}</span>
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
     </main>
