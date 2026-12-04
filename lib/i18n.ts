@@ -67,8 +67,8 @@ export const dict = {
       contact: "Kontakt",
       cv: "Pobierz CV",
       facts: [
-        { label: "Doświadczenie", value: "Prefabrykacja szaf sterowniczych. Dec Poland Tekpro" },
-        { label: "Zawody", value: "4. miejsce. Tottori Rover Challenge 2026, Legendary Rover" },
+        { label: "Doświadczenie", value: "Prefabrykacja szaf sterowniczych, Dec Poland Tekpro" },
+        { label: "Zawody", value: "4. miejsce, Tottori Rover Challenge 2026, Legendary Rover" },
         { label: "Kwalifikacje", value: "ELM.03 · ELM.06" },
       ],
       aboutEyebrow: "O mnie",
@@ -206,8 +206,8 @@ export const dict = {
       contact: "Contact",
       cv: "Download CV (PL)",
       facts: [
-        { label: "Experience", value: "Control cabinet prefabrication. Dec Poland Tekpro" },
-        { label: "Competition", value: "4th place. Tottori Rover Challenge 2026, Legendary Rover" },
+        { label: "Experience", value: "Control cabinet prefabrication, Dec Poland Tekpro" },
+        { label: "Competition", value: "4th place, Tottori Rover Challenge 2026, Legendary Rover" },
         { label: "Qualifications", value: "ELM.03 · ELM.06" },
       ],
       aboutEyebrow: "About",
