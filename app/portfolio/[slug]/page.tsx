@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import type { IconType } from "react-icons";
 import {
   FiActivity,
+  FiArrowLeft,
+  FiArrowRight,
   FiArrowUpRight,
   FiCheckCircle,
   FiCpu,
@@ -70,6 +72,9 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   const others = projects.filter((p) => p.slug !== project.slug);
+  const idx = projects.findIndex((p) => p.slug === project.slug);
+  const prev = projects[(idx - 1 + projects.length) % projects.length];
+  const next = projects[(idx + 1) % projects.length];
 
   return (
     <main className="pb-24 pt-28">
@@ -288,6 +293,27 @@ export default async function ProjectPage({
           </div>
         </aside>
       </div>
+
+      {/* NASTĘPNY / POPRZEDNI */}
+      <nav aria-label="Inne projekty" className="mx-auto mt-16 grid max-w-[1480px] gap-4 px-5 sm:grid-cols-2">
+        {[
+          { p: prev, label: "Poprzedni projekt", Icon: FiArrowLeft, align: "" },
+          { p: next, label: "Następny projekt", Icon: FiArrowRight, align: "sm:text-right" },
+        ].map(({ p, label, Icon, align }) => (
+          <Link
+            key={label}
+            href={`/portfolio/${p.slug}`}
+            className={`group rounded-2xl border border-line bg-card p-6 transition-all hover:border-slate-300 hover:shadow-lg hover:shadow-slate-200/60 ${align}`}
+          >
+            <span className={`flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.2em] text-subtle ${align ? "sm:justify-end" : ""}`}>
+              {label === "Poprzedni projekt" && <Icon />}
+              {label}
+              {label === "Następny projekt" && <Icon />}
+            </span>
+            <span className="mt-2 block text-xl font-semibold tracking-tight group-hover:text-accent">{p.title}</span>
+          </Link>
+        ))}
+      </nav>
     </main>
   );
 }
