@@ -56,7 +56,7 @@ export const projects: Project[] = [
     summary:
       "Sześcioosiowy manipulator własnej konstrukcji, wykonany w technologii druku 3D, z autorskim panelem sterowania działającym w przeglądarce.",
     cover: {
-      src: `${ARM}/cover.webp`,
+      src: `${ARM}/cover-light.webp`,
       alt: "Render ramienia robotycznego 6-DOF z chwytakiem",
       width: 1254,
       height: 1254,

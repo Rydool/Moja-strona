@@ -19,7 +19,7 @@ export default function ProjectCard({ project, lang = "pl" }: { project: Project
         className="aspect-[16/10]"
       >
         {project.status && (
-          <span className="absolute left-6 top-6 z-10 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-foreground shadow-sm backdrop-blur">
+          <span className="absolute left-4 top-4 z-10 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-foreground shadow-sm backdrop-blur">
             <span className="mr-1.5 inline-block h-1.5 w-1.5 -translate-y-px rounded-full bg-accent" />
             {project.status}
           </span>
