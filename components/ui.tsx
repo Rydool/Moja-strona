@@ -92,9 +92,11 @@ export function CoverPlaceholder({ title, label = "Zdjęcia wkrótce" }: { title
   );
 }
 
+const LIGHT_BG = "radial-gradient(circle at 50% 40%, #ffffff 0%, #eef0f3 55%, #dfe3e8 100%)";
+
 /**
- * Okładka projektu w jednolitej ciemnej ramce: zdjęcia pełnoformatowe wypełniają
- * wnętrze, rendery na własnym tle są wyśrodkowane na tym tle.
+ * Okładka projektu: zdjęcia pełnoformatowe wypełniają pole, rendery są
+ * wyśrodkowane na własnym tle albo na jasnym gradiencie.
  */
 export function CoverMedia({
   cover,
@@ -114,26 +116,24 @@ export function CoverMedia({
   children?: React.ReactNode;
 }) {
   return (
-    <div className={`bg-grid-dark relative overflow-hidden ${className}`}>
-      <div
-        className="absolute inset-3 overflow-hidden rounded-xl ring-1 ring-white/10 md:inset-4"
-        style={{ background: cover?.wide ? undefined : cover?.bg ?? (cover ? "#000" : undefined) }}
-      >
-        {cover ? (
-          <Image
-            src={cover.src}
-            alt={cover.alt}
-            fill
-            priority={priority}
-            sizes={sizes}
-            className={`transition-transform duration-700 group-hover:scale-[1.03] ${
-              cover.wide ? "object-cover" : "object-contain p-4 md:p-6"
-            }`}
-          />
-        ) : (
-          <CoverPlaceholder title={title} label={placeholderLabel} />
-        )}
-      </div>
+    <div
+      className={`relative overflow-hidden ${cover ? "" : "bg-slate-100"} ${className}`}
+      style={{ background: cover && !cover.wide ? cover.bg ?? LIGHT_BG : undefined }}
+    >
+      {cover ? (
+        <Image
+          src={cover.src}
+          alt={cover.alt}
+          fill
+          priority={priority}
+          sizes={sizes}
+          className={`transition-transform duration-700 group-hover:scale-[1.03] ${
+            cover.wide ? "object-cover" : "object-contain p-5 md:p-8"
+          }`}
+        />
+      ) : (
+        <CoverPlaceholder title={title} label={placeholderLabel} />
+      )}
       {children}
     </div>
   );
