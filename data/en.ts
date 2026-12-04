@@ -71,7 +71,7 @@ export const projectsEn: Record<string, ProjectText> = {
       {
         title: "About the project",
         paragraphs: [
-          "A six-axis robotic arm designed from scratch: CAD design, 3D-printed body, my own electronics and my own control software that runs in the browser. The robot moves objects like industrial machines do — it picks, carries and places them.",
+          "A six-axis robotic arm designed from scratch: CAD design, 3D-printed body, my own electronics and my own control software that runs in the browser. The robot moves objects like industrial machines do. It picks, carries and places them.",
           "The animation above is computed with the same kinematics and on the same CAD model that the simulator in the control panel uses.",
         ],
       },
@@ -107,7 +107,7 @@ export const projectsEn: Record<string, ProjectText> = {
           },
           {
             alt: "Axis A6: stepper motor with gearbox, side view",
-            caption: "Axis A6: stepper motor with a gearbox, side view — clamping screws and gearbox housing.",
+            caption: "Axis A6: stepper motor with a gearbox, side view. The clamping screws and gearbox housing are visible.",
           },
           {
             alt: "Planetary gearbox",
@@ -172,7 +172,7 @@ export const projectsEn: Record<string, ProjectText> = {
           "STOP (also with the Esc key), a 10–100 % speed slider that works during motion, and T1 mode limited to 250 mm/s.",
           "A confirmation prompt before starting a program on a robot that has not been homed.",
           "Step mode and resuming a program from the interrupted step after an alarm.",
-          "The program is checked before the first motion — if there is an error, the robot does not move.",
+          "The program is checked before the first motion. If there is an error, the robot does not move.",
         ],
       },
       {
@@ -216,7 +216,7 @@ export const projectsEn: Record<string, ProjectText> = {
   "przekladnia-cykloidalna": {
     title: "Cycloidal gearbox",
     summary:
-      "A 20 : 1 cycloidal gearbox for the robotic arm — 3D printed, with steel rods and brass bushings.",
+      "A 20 : 1 cycloidal gearbox for the robotic arm. It is 3D printed, with steel rods and brass bushings.",
     coverAlt: "Cycloidal gearbox, angled top view",
     tags: ["Mechanics", "CAD", "3D printing", "Robotics"],
     highlights: [
@@ -295,13 +295,13 @@ export const projectsEn: Record<string, ProjectText> = {
         title: "About the project",
         paragraphs: [
           "Keychain3D turns a description into a printable 3D keychain model. No CAD skills are needed: you write, for example, “round pendant with the name Natalia” and a moment later you see the solid in the browser.",
-          "Under the hood, an AI agent generates OpenSCAD code — a parametric description of the solid — and the browser renders it with Three.js. This makes edits an ordinary conversation (“make the text bolder”, “add a hole for the ring”), and every version is saved.",
+          "Under the hood, an AI agent generates OpenSCAD code, a parametric description of the solid. The browser renders it with Three.js. This makes edits an ordinary conversation (“make the text bolder”, “add a hole for the ring”), and every version is saved.",
         ],
         figures: [
           {
             alt: "Keychain3D generator: chat with the AI agent on the left, 3D model of a cat with the text meow and dimensions in millimetres on the right",
             caption:
-              "Generator. On the left, the chat with the AI agent: the keychain description (“Kotek z wyszczególnionymi szczegółami i napisem meow” — a detailed cat with the text meow) and an edit (“Dodaj ogon” — add a tail). On the right, the 3D model with millimetre rulers (here 43.2 × 64.0 × 3.2 mm) and the “Download STL” and “Send to print” buttons.",
+              "Generator. On the left, the chat with the AI agent: the keychain description (“Kotek z wyszczególnionymi szczegółami i napisem meow”, i.e. a detailed cat with the text meow) and an edit (“Dodaj ogon”, i.e. add a tail). On the right, the 3D model with millimetre rulers (here 43.2 × 64.0 × 3.2 mm) and the “Download STL” and “Send to print” buttons.",
           },
         ],
       },
@@ -364,7 +364,7 @@ export const projectsEn: Record<string, ProjectText> = {
         title: "About the project",
         paragraphs: [
           "A module developed for the Legendary Rover. It was used in one of the missions at the Tottori Rover Challenge 2026 in Japan. Its task was to measure the density of a collected material sample.",
-          "The team took 4th place — the highest of all teams from outside Japan.",
+          "The team took 4th place. It was the highest result of all teams from outside Japan.",
         ],
       },
     ],
