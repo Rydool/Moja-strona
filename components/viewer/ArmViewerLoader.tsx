@@ -2,10 +2,11 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { dict, type Locale } from "../../lib/i18n";
 
 const ArmViewer = dynamic(() => import("./ArmViewer"), {
   ssr: false,
-  loading: () => <Placeholder text="Ładowanie sceny 3D…" />,
+  loading: () => <Placeholder text="…" />,
 });
 
 function Placeholder({ text }: { text: string }) {
@@ -17,7 +18,8 @@ function Placeholder({ text }: { text: string }) {
 }
 
 /** Ładuje scenę 3D (three.js) dopiero, gdy sekcja zbliża się do widoku. */
-export default function ArmViewerLoader({ fallbackSrc }: { fallbackSrc: string }) {
+export default function ArmViewerLoader({ fallbackSrc, lang = "pl" }: { fallbackSrc: string; lang?: Locale }) {
+  const t = dict[lang].viewer;
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
 
@@ -42,7 +44,7 @@ export default function ArmViewerLoader({ fallbackSrc }: { fallbackSrc: string }
       ref={ref}
       className="relative h-[460px] overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-xl shadow-slate-300/40 sm:h-[560px] lg:h-[620px]"
     >
-      {near ? <ArmViewer fallbackSrc={fallbackSrc} /> : <Placeholder text="Podgląd 3D" />}
+      {near ? <ArmViewer fallbackSrc={fallbackSrc} lang={lang} /> : <Placeholder text={t.preview} />}
     </div>
   );
 }

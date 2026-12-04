@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FiArrowUpRight, FiX } from "react-icons/fi";
 import type { GalleryImage } from "../data/projects";
+import { dict, type Locale } from "../lib/i18n";
 
 /** Duże zdjęcia wkomponowane w opis sekcji; kliknięcie powiększa. */
-export default function Figures({ images }: { images: GalleryImage[] }) {
+export default function Figures({ images, lang = "pl" }: { images: GalleryImage[]; lang?: Locale }) {
+  const t = dict[lang].figures;
   const [active, setActive] = useState<GalleryImage | null>(null);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export default function Figures({ images }: { images: GalleryImage[] }) {
               type="button"
               onClick={() => setActive(img)}
               className="group block w-full overflow-hidden rounded-2xl border border-line bg-[#14161b]"
-              aria-label={`Powiększ: ${img.alt}`}
+              aria-label={`${t.zoom}: ${img.alt}`}
             >
               <Image
                 src={img.src}
@@ -49,7 +51,7 @@ export default function Figures({ images }: { images: GalleryImage[] }) {
                     href={img.href}
                     className="ml-1 inline-flex items-center gap-1 font-medium text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
                   >
-                    {img.hrefLabel ?? "Zobacz więcej"} <FiArrowUpRight />
+                    {img.hrefLabel ?? t.more} <FiArrowUpRight />
                   </Link>
                 )}
               </figcaption>
@@ -69,7 +71,7 @@ export default function Figures({ images }: { images: GalleryImage[] }) {
           <button
             type="button"
             onClick={() => setActive(null)}
-            aria-label="Zamknij"
+            aria-label={t.close}
             className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-xl text-white hover:bg-white/20"
           >
             <FiX />

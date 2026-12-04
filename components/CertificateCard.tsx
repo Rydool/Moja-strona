@@ -2,15 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiAward } from "react-icons/fi";
 import type { Certificate } from "../data/certificates";
+import { dict, localePath, type Locale } from "../lib/i18n";
 
-export default function CertificateCard({ cert }: { cert: Certificate }) {
+export default function CertificateCard({ cert, lang = "pl" }: { cert: Certificate; lang?: Locale }) {
   const inner = (
     <>
       {cert.image && (
         <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-slate-50">
           <Image
             src={cert.image}
-            alt={`Certyfikat ${cert.title}`}
+            alt={`${dict[lang].certs.certificate} ${cert.title}`}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.03]"
@@ -37,7 +38,7 @@ export default function CertificateCard({ cert }: { cert: Certificate }) {
 
   return (
     <Link
-      href={`/certyfikaty/${cert.slug}`}
+      href={localePath(`/certyfikaty/${cert.slug}`, lang)}
       className={`${base} border-line hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-200/60`}
     >
       {inner}

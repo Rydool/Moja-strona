@@ -2,13 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FiPause, FiPlay, FiRotateCw } from "react-icons/fi";
+import { dict, type Locale } from "../../lib/i18n";
 import { ArmScene, type ViewName, type ViewerStatus } from "./armScene";
 
-const VIEW_LABELS: { id: ViewName; label: string }[] = [
-  { id: "main", label: "Ogólny" },
-  { id: "top", label: "Z góry" },
-  { id: "close", label: "Stanowisko" },
-];
+const VIEW_IDS: ViewName[] = ["main", "top", "close"];
 
 const btn =
   "inline-flex h-8 items-center gap-1.5 rounded-md border border-white/15 bg-slate-900/70 px-2.5 text-xs font-medium text-slate-100 backdrop-blur transition-colors hover:border-orange-400 hover:text-white";
@@ -23,7 +20,8 @@ function webglSupported() {
   }
 }
 
-export default function ArmViewer({ fallbackSrc }: { fallbackSrc: string }) {
+export default function ArmViewer({ fallbackSrc, lang = "pl" }: { fallbackSrc: string; lang?: Locale }) {
+  const t = dict[lang].viewer;
   const hostRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<ArmScene | null>(null);
   const [status, setStatus] = useState<ViewerStatus | null>(null);
@@ -51,8 +49,8 @@ export default function ArmViewer({ fallbackSrc }: { fallbackSrc: string }) {
       <div className="grid h-full place-items-center bg-slate-900 p-6 text-center text-sm text-slate-300">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={fallbackSrc} alt="Render ramienia" className="mx-auto mb-4 h-48 object-contain" />
-          Twoja przeglądarka nie obsługuje WebGL, więc podgląd 3D jest niedostępny.
+          <img src={fallbackSrc} alt={t.fallbackAlt} className="mx-auto mb-4 h-48 object-contain" />
+          {t.noWebgl}
         </div>
       </div>
     );
@@ -60,8 +58,8 @@ export default function ArmViewer({ fallbackSrc }: { fallbackSrc: string }) {
 
   const phase =
     status === null
-      ? "Uruchamianie…"
-      : `${status.mode === "load" ? "Paletyzacja" : "Rozładunek"} · klocek ${status.n}/${status.total}`;
+      ? t.starting
+      : `${status.mode === "load" ? t.load : t.unload} · ${t.block} ${status.n}/${status.total}`;
 
   return (
     <div className="relative h-full w-full select-none">
@@ -69,10 +67,10 @@ export default function ArmViewer({ fallbackSrc }: { fallbackSrc: string }) {
 
       {/* Stan programu */}
       <div className="pointer-events-none absolute left-3 top-3 rounded-lg border border-white/10 bg-slate-950/70 px-3 py-2 backdrop-blur">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">Program</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">{t.program}</p>
         <p className="mt-0.5 text-sm font-medium text-white">{phase}</p>
         <p className="font-mono text-[11px] text-slate-400">
-          cykle: {status?.cycles ?? 0} · chwytak: {status?.grip ?? "—"}
+          {t.cycles}: {status?.cycles ?? 0} · {t.gripper}: {status ? (status.grip === "otwarty" ? t.open : t.closed) : "—"}
         </p>
       </div>
 
@@ -81,7 +79,7 @@ export default function ArmViewer({ fallbackSrc }: { fallbackSrc: string }) {
         <button
           type="button"
           className={btn}
-          aria-label={playing ? "Wstrzymaj animację" : "Wznów animację"}
+          aria-label={playing ? t.pauseLabel : t.resumeLabel}
           onClick={() => {
             const v = !playing;
             setPlaying(v);
@@ -89,7 +87,7 @@ export default function ArmViewer({ fallbackSrc }: { fallbackSrc: string }) {
           }}
         >
           {playing ? <FiPause /> : <FiPlay />}
-          {playing ? "Pauza" : "Start"}
+          {playing ? t.pause : t.start}
         </button>
         {[1, 2, 4].map((s) => (
           <button
@@ -115,14 +113,14 @@ export default function ArmViewer({ fallbackSrc }: { fallbackSrc: string }) {
             sceneRef.current?.setAutoRotate(v);
           }}
         >
-          <FiRotateCw /> Auto-obrót
+          <FiRotateCw /> {t.autoRotate}
         </button>
       </div>
 
       {/* Widoki + odczyt przegubów */}
       <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-end justify-between gap-2">
         <div className="flex gap-1.5">
-          {VIEW_LABELS.map((v) => (
+          {VIEW_IDS.map((id) => ({ id, label: t.views[id] })).map((v) => (
             <button
               key={v.id}
               type="button"
