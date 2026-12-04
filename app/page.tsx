@@ -213,7 +213,7 @@ export default function Home() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
             eyebrow="Certyfikaty"
-            title="Kwalifikacje i uprawnienia"
+            title="Kwalifikacje zawodowe"
             className="mb-0"
           />
           <Link
