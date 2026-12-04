@@ -32,25 +32,6 @@ export const certificates: Certificate[] = [
     slug: "sep",
     title: "SEP",
     description: "Uprawnienia elektryczne",
-    pdf: "/certyfikaty-files/sep.pdf",
-  },
-  {
-    slug: "toeic",
-    title: "TOEIC C1",
-    description: "Zaawansowana znajomość języka angielskiego",
-    pdf: "/certyfikaty-files/toeic.pdf",
-  },
-  {
-    slug: "sinf",
-    title: "Służba Informacyjna",
-    description: "Zaświadczenie o ukończeniu kursu",
-    pdf: "/certyfikaty-files/sinf.pdf",
-  },
-  {
-    slug: "placeholder",
-    title: "Wkrótce",
-    description: "Miejsce na przyszły certyfikat",
-    placeholder: true,
   },
 ];
 
