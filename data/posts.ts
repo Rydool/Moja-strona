@@ -31,14 +31,13 @@ Opracowałem moduł analizy gleby, który został wykorzystany w jednej z misji.
     title: "Ramię robotyczne 6-DOF – postępy",
     date: "2026-12-04",
     content: `
-Projekt ramienia robotycznego ma nową stronę z pełnym opisem. Sześcioosiowy manipulator własnej konstrukcji jest wykonany w technologii druku 3D, a sterowanie odbywa się z autorskiego panelu w przeglądarce.
+Przygotowałem nową stronę projektu ramienia robotycznego z pełnym opisem. Manipulator zaprojektowałem od podstaw, jego części wydrukowałem w 3D, a do sterowania napisałem własny panel działający w przeglądarce.
 
-Na stronie projektu można obejrzeć wizualizację 3D, w której robot wykonuje program paletyzacji, oraz modele CAD poszczególnych osi. Osobno opisałem przekładnię cykloidalną 20 : 1 zaprojektowaną do osi A2.
+Na stronie projektu umieściłem wizualizację 3D, w której robot wykonuje mój program paletyzacji, oraz modele CAD poszczególnych osi.
 
 <a href="/portfolio/ramie-robotyczne">Ramię robotyczne 6-DOF</a>
-<a href="/portfolio/przekladnia-cykloidalna">Przekładnia cykloidalna</a>
     `,
-    images: ["/projekty/ramie-robotyczne/cover.webp", "/projekty/przekladnia-cykloidalna/wnetrze.webp"],
+    images: ["/projekty/ramie-robotyczne/cover.webp"],
   },
   {
     id: 3,
