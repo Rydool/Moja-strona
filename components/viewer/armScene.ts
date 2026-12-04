@@ -175,6 +175,10 @@ export class ArmScene {
     this.buildLights();
     this.buildEnvironment();
     this.buildRobot();
+    // Proste bryły są tylko zapasem na wypadek błędu wczytywania siatek CAD: nie pokazujemy ich w trakcie ładowania.
+    this.prims.forEach((o) => {
+      o.visible = false;
+    });
     this.applyPose();
     void this.loadModels();
 
@@ -504,12 +508,12 @@ export class ArmScene {
         this.frames[pt.frame].add(mesh);
         if (pt.jaw) this.jaws.push({ mesh, base: mesh.matrix.clone(), dir: pt.jaw });
       });
-      this.prims.forEach((o) => {
-        o.visible = false;
-      });
       this.applyPose();
     } catch (e) {
-      console.warn("Nie wczytano siatek modelu CAD, zostają proste bryły", e);
+      console.warn("Nie wczytano siatek modelu CAD, pokazuję proste bryły", e);
+      this.prims.forEach((o) => {
+        o.visible = true;
+      });
     }
   }
 
