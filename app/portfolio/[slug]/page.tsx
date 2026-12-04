@@ -19,6 +19,7 @@ import Figures from "../../../components/Figures";
 import ArmViewerLoader from "../../../components/viewer/ArmViewerLoader";
 import { BackLink, CoverPlaceholder, Tag } from "../../../components/ui";
 import { getProject, projects, type SectionIcon } from "../../../data/projects";
+import { defaultOgImage } from "../../../lib/site";
 
 const ICONS: Record<SectionIcon, IconType> = {
   info: FiInfo,
@@ -48,7 +49,14 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.summary,
-    openGraph: project.cover ? { images: [project.cover.src] } : undefined,
+    openGraph: {
+      title: `${project.title} · Kacper Zboch`,
+      description: project.summary,
+      type: "article",
+      locale: "pl_PL",
+      // Podgląd linku w JPG (LinkedIn i Messenger nie zawsze obsługują WebP).
+      images: [project.cover ? project.cover.src.replace(/\.webp$/, ".jpg") : defaultOgImage],
+    },
   };
 }
 

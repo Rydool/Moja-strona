@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "./globals.css";
+import { defaultOgImage, siteUrl } from "../lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,9 +15,6 @@ const geistMono = Geist_Mono({
   subsets: ["latin", "latin-ext"],
 });
 
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -32,7 +30,7 @@ export const metadata: Metadata = {
       "Projekty z robotyki i mechatroniki, doświadczenie zawodowe i certyfikaty.",
     locale: "pl_PL",
     type: "website",
-    images: ["/projekty/ramie-robotyczne/cover.jpg"],
+    images: [defaultOgImage],
   },
 };
 
