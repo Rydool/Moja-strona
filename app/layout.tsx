@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import ScrollReveal from "../components/ScrollReveal";
+import BackToTop from "../components/BackToTop";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import HtmlLang from "../components/HtmlLang";
@@ -15,7 +17,10 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin", "latin-ext"],
 });
-
+const display = Space_Grotesk({
+  variable: "--font-display",
+  subsets: ["latin", "latin-ext"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -43,13 +48,15 @@ export default function RootLayout({
   return (
     <html
       lang="pl"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
         <HtmlLang />
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />
+        <ScrollReveal />
+        <BackToTop />
       </body>
     </html>
   );

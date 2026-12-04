@@ -5,7 +5,7 @@ import { contact, type TimelineItem } from "../../data/profile";
 import { getCertificates, getProfile, getProjects } from "../../lib/content";
 import { dict, localePath, type Locale } from "../../lib/i18n";
 import ProjectCard from "../ProjectCard";
-import { ButtonLink, SectionHeading, Tag } from "../ui";
+import { ButtonLink, CoverMedia, SectionHeading, Tag } from "../ui";
 
 /** Tekst z **pogrubieniem** → elementy React. */
 function Rich({ text }: { text: string }) {
@@ -35,7 +35,7 @@ export default function HomeView({ lang }: { lang: Locale }) {
   return (
     <main>
       {/* HERO */}
-      <section className="bg-grid relative overflow-hidden border-b border-line pt-16">
+      <section className="no-reveal bg-grid relative overflow-hidden border-b border-line pt-16">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-background/40 to-background" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-[1.25fr_1fr] md:py-28">
           <div className="fade-in">
@@ -162,18 +162,12 @@ export default function HomeView({ lang }: { lang: Locale }) {
             href={lp(`/portfolio/${flagship.slug}`)}
             className="group mt-10 grid overflow-hidden rounded-2xl border border-line bg-background transition-all hover:border-slate-300 hover:shadow-lg hover:shadow-slate-200/60 md:grid-cols-2"
           >
-            <div className={`relative aspect-square md:aspect-auto md:min-h-[460px] ${flagship.cover ? "bg-black" : "bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef0f3_55%,#dfe3e8_100%)]"}`}
-        style={flagship.cover?.bg ? { background: flagship.cover.bg } : undefined}>
-              {flagship.cover && (
-                <Image
-                  src={flagship.cover.src}
-                  alt={flagship.cover.alt}
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-contain p-8 transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-              )}
-            </div>
+            <CoverMedia
+              cover={flagship.cover}
+              title={flagship.title}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="aspect-square md:aspect-auto md:min-h-[460px]"
+            />
             <div className="flex flex-col justify-center p-8 md:p-12">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
                 {t.flagship} · {flagship.status}

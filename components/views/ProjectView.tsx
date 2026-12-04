@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { IconType } from "react-icons";
@@ -21,7 +20,8 @@ import { getProject, getProjects } from "../../lib/content";
 import { dict, localePath, type Locale } from "../../lib/i18n";
 import Figures from "../Figures";
 import ArmViewerLoader from "../viewer/ArmViewerLoader";
-import { BackLink, CoverPlaceholder, Tag } from "../ui";
+import { BackLink, CoverMedia, Tag } from "../ui";
+import { ProjectToc, ReadingProgress } from "../ProjectToc";
 
 const ICONS: Record<SectionIcon, IconType> = {
   info: FiInfo,
@@ -48,6 +48,7 @@ export default function ProjectView({ slug, lang }: { slug: string; lang: Locale
 
   return (
     <main className="pb-24 pt-28">
+      <ReadingProgress />
       {/* NAGŁÓWEK */}
       <header className="mx-auto max-w-[1480px] px-5">
         <BackLink href={lp("/portfolio")} label={t.back} />
@@ -96,21 +97,14 @@ export default function ProjectView({ slug, lang }: { slug: string; lang: Locale
       {/* OKŁADKA */}
       {!project.viewer3d && (
       <div className="mx-auto mt-12 max-w-[1480px] px-5">
-        <div className={`relative aspect-[16/9] overflow-hidden rounded-2xl border border-line ${project.cover ? "bg-black" : "bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#eef0f3_55%,#dfe3e8_100%)]"}`}
-        style={project.cover?.bg ? { background: project.cover.bg } : undefined}>
-          {project.cover ? (
-            <Image
-              src={project.cover.src}
-              alt={project.cover.alt}
-              fill
-              priority
-              sizes="(min-width: 1152px) 1152px, 100vw"
-              className={project.cover.wide ? "object-cover" : "object-contain p-6 md:p-10"}
-            />
-          ) : (
-            <CoverPlaceholder title={project.title} label={t.noPhotos} />
-          )}
-        </div>
+        <CoverMedia
+          cover={project.cover}
+          title={project.title}
+          placeholderLabel={t.noPhotos}
+          priority
+          sizes="(min-width: 1480px) 1480px, 100vw"
+          className="aspect-[16/9] rounded-2xl"
+        />
       </div>
       )}
 
@@ -139,7 +133,7 @@ export default function ProjectView({ slug, lang }: { slug: string; lang: Locale
           {project.sections?.map((s, n) => {
             const Icon = s.icon ? ICONS[s.icon] : null;
             return (
-              <section key={s.title} className="scroll-mt-24">
+              <section key={s.title} id={`s-${n + 1}`} className="scroll-mt-24">
                 <div className="flex items-center gap-3">
                   {Icon && (
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent/10 text-xl text-accent">
@@ -197,7 +191,7 @@ export default function ProjectView({ slug, lang }: { slug: string; lang: Locale
 
         </article>
 
-        <aside className="space-y-6 xl:sticky xl:top-24 xl:self-start">
+        <aside className="space-y-6">
           {project.specs && (
             <div className="rounded-2xl border border-line bg-card p-6">
               <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-subtle">
@@ -260,6 +254,14 @@ export default function ProjectView({ slug, lang }: { slug: string; lang: Locale
               ))}
             </ul>
           </div>
+          {project.sections && project.sections.length > 2 && (
+            <div className="hidden xl:sticky xl:top-24 xl:block">
+              <ProjectToc
+                title={t.toc}
+                items={project.sections.map((s, n) => ({ id: `s-${n + 1}`, label: s.title }))}
+              />
+            </div>
+          )}
         </aside>
       </div>
 

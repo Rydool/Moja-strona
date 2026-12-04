@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import type { GalleryImage } from "../data/projects";
 import { FiArrowLeft } from "react-icons/fi";
 
 export function SectionHeading({
@@ -86,6 +88,53 @@ export function CoverPlaceholder({ title, label = "Zdjęcia wkrótce" }: { title
         </p>
         <p className="mt-2 text-lg font-semibold text-slate-400">{title}</p>
       </div>
+    </div>
+  );
+}
+
+/**
+ * Okładka projektu w jednolitej ciemnej ramce: zdjęcia pełnoformatowe wypełniają
+ * wnętrze, rendery na własnym tle są wyśrodkowane na tym tle.
+ */
+export function CoverMedia({
+  cover,
+  title,
+  sizes,
+  className = "",
+  placeholderLabel,
+  priority,
+  children,
+}: {
+  cover?: GalleryImage;
+  title: string;
+  sizes: string;
+  className?: string;
+  placeholderLabel?: string;
+  priority?: boolean;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className={`bg-grid-dark relative overflow-hidden ${className}`}>
+      <div
+        className="absolute inset-3 overflow-hidden rounded-xl ring-1 ring-white/10 md:inset-4"
+        style={{ background: cover?.wide ? undefined : cover?.bg ?? (cover ? "#000" : undefined) }}
+      >
+        {cover ? (
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            fill
+            priority={priority}
+            sizes={sizes}
+            className={`transition-transform duration-700 group-hover:scale-[1.03] ${
+              cover.wide ? "object-cover" : "object-contain p-4 md:p-6"
+            }`}
+          />
+        ) : (
+          <CoverPlaceholder title={title} label={placeholderLabel} />
+        )}
+      </div>
+      {children}
     </div>
   );
 }
