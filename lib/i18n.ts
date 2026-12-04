@@ -48,6 +48,7 @@ export const dict = {
       closeMenu: "Zamknij menu",
       switchTo: "EN",
       switchLabel: "English version",
+      toTop: "Przewiń do góry",
     },
     footer: {
       eyebrow: "Kontakt",
@@ -101,6 +102,7 @@ export const dict = {
       lead: "Konstrukcje, elektronika i oprogramowanie, które zaprojektowałem i zbudowałem.",
     },
     project: {
+      toc: "Spis treści",
       back: "Portfolio",
       viewerLabel: "Wizualizacja 3D: robot wykonuje paletyzację",
       pendingEyebrow: "Opis w przygotowaniu",
@@ -185,6 +187,7 @@ export const dict = {
       closeMenu: "Close menu",
       switchTo: "PL",
       switchLabel: "Wersja polska",
+      toTop: "Back to top",
     },
     footer: {
       eyebrow: "Contact",
@@ -238,6 +241,7 @@ export const dict = {
       lead: "Mechanical designs, electronics and software I designed and built.",
     },
     project: {
+      toc: "Contents",
       back: "Portfolio",
       viewerLabel: "3D visualisation: the robot runs a palletising program",
       pendingEyebrow: "Description in progress",
