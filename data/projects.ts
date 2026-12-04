@@ -105,7 +105,7 @@ export const projects: Project[] = [
         title: "O projekcie",
         icon: "info",
         paragraphs: [
-          "Sześcioosiowe ramię robotyczne zaprojektowane od zera: konstrukcja w CAD, korpus drukowany w 3D, własna elektronika i własny program sterujący, który działa w przeglądarce. Robot porusza przedmioty jak maszyny przemysłowe — pobiera, przenosi i odkłada.",
+          "Sześcioosiowe ramię robotyczne zaprojektowane od zera: konstrukcja w CAD, korpus drukowany w 3D, własna elektronika i własny program sterujący, który działa w przeglądarce. Robot porusza przedmioty jak maszyny przemysłowe. Pobiera je, przenosi i odkłada.",
           "Animacja powyżej jest liczona tą samą kinematyką i na tym samym modelu CAD, których używa symulator w panelu sterowania.",
         ],
       },
@@ -157,7 +157,7 @@ export const projects: Project[] = [
             {
               src: `${ARM}/cad-silnik-bok.webp`,
               alt: "Oś A6: silnik krokowy z przekładnią, widok z boku",
-              caption: "Oś A6: silnik krokowy z przekładnią, widok z boku — śruby ściągające i obudowa przekładni.",
+              caption: "Oś A6: silnik krokowy z przekładnią, widok z boku. Widoczne są śruby ściągające i obudowa przekładni.",
               width: 1600,
               height: 900,
             },
@@ -252,7 +252,7 @@ export const projects: Project[] = [
           "STOP (także klawiszem Esc), suwak prędkości 10–100 % działający w trakcie ruchu i tryb T1 z limitem 250 mm/s.",
           "Pytanie o potwierdzenie przed startem programu na niebazowanym robocie.",
           "Tryb krokowy i wznawianie programu od przerwanego kroku po alarmie.",
-          "Program jest sprawdzany przed pierwszym ruchem — przy błędzie robot nie rusza.",
+          "Program jest sprawdzany przed pierwszym ruchem. Przy błędzie robot nie rusza.",
         ],
       },
       {
@@ -306,7 +306,7 @@ export const projects: Project[] = [
     slug: "przekladnia-cykloidalna",
     title: "Przekładnia cykloidalna",
     summary:
-      "Przekładnia cykloidalna 20 : 1 do ramienia robotycznego — wydrukowana w 3D, ze stalowymi prętami i mosiężnymi tulejkami.",
+      "Przekładnia cykloidalna 20 : 1 do ramienia robotycznego. Jest wydrukowana w 3D, ma stalowe pręty i mosiężne tulejki.",
     cover: {
       src: `${GEAR}/cover.webp`,
       alt: "Przekładnia cykloidalna, widok z góry pod kątem",
@@ -502,7 +502,7 @@ export const projects: Project[] = [
         title: "O projekcie",
         paragraphs: [
           "Moduł opracowany na potrzeby łazika Legendary Rover. Został wykorzystany w jednej z misji podczas zawodów Tottori Rover Challenge 2026 w Japonii. Jego zadaniem było zbadanie gęstości próbki pobranego materiału.",
-          "Drużyna zajęła 4. miejsce — najwyższe spośród wszystkich drużyn spoza Japonii.",
+          "Drużyna zajęła 4. miejsce. To najwyższy wynik spośród wszystkich drużyn spoza Japonii.",
         ],
       },
     ],
