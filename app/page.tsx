@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowRight, FiArrowUpRight, FiAward } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiAward, FiDownload } from "react-icons/fi";
 import ProjectCard from "../components/ProjectCard";
 import { ButtonLink, SectionHeading, Tag } from "../components/ui";
-import { education, experience, skills, type TimelineItem } from "../data/profile";
+import { contact, education, experience, skills, type TimelineItem } from "../data/profile";
 import { projects } from "../data/projects";
 import { certificates } from "../data/certificates";
 
@@ -42,6 +42,9 @@ export default function Home() {
               </ButtonLink>
               <ButtonLink href="/#contact" variant="secondary">
                 Kontakt
+              </ButtonLink>
+              <ButtonLink href={contact.cv} variant="secondary" external>
+                <FiDownload /> Pobierz CV
               </ButtonLink>
             </div>
 
