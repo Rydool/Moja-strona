@@ -388,7 +388,7 @@ I developed the soil analysis module that was used in one of the missions. Its t
   2: {
     title: "6-DOF robotic arm – progress",
     content: `
-I prepared a new project page for the robotic arm with a full description. I designed the manipulator from scratch, 3D printed its parts and wrote my own control panel that runs in the browser.
+I designed the manipulator from scratch, 3D printed its parts and wrote my own control panel that runs in the browser.
 
 On the project page I added a 3D visualisation in which the robot runs my palletising program, as well as CAD models of the individual axes.
 

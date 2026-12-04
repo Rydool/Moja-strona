@@ -31,7 +31,7 @@ Opracowałem moduł analizy gleby, który został wykorzystany w jednej z misji.
     title: "Ramię robotyczne 6-DOF – postępy",
     date: "2026-11-28",
     content: `
-Przygotowałem nową stronę projektu ramienia robotycznego z pełnym opisem. Manipulator zaprojektowałem od podstaw, jego części wydrukowałem w 3D, a do sterowania napisałem własny panel działający w przeglądarce.
+Manipulator zaprojektowałem od podstaw, jego części wydrukowałem w 3D, a do sterowania napisałem własny panel działający w przeglądarce.
 
 Na stronie projektu umieściłem wizualizację 3D, w której robot wykonuje mój program paletyzacji, oraz modele CAD poszczególnych osi.
 
