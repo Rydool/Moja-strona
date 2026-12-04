@@ -38,21 +38,6 @@ export const experience: TimelineItem[] = [
     description:
       "Prefabrykacja paneli i szaf sterowniczych: obróbka mechaniczna, montaż, diagnostyka oraz testy funkcjonalne. Montaż instalacji elektrycznych i pneumatycznych, prowadzenie przewodów.",
   },
-  {
-    role: "Praktykant",
-    org: "Dec Poland Tekpro",
-    period: "Marzec 2023",
-    duration: "1 miesiąc",
-    description:
-      "Prefabrykacja paneli i szaf sterowniczych, montaż komponentów, diagnostyka oraz testy funkcjonalne.",
-  },
-  {
-    role: "Praktykant",
-    org: "ENERVIGO",
-    period: "Listopad 2021",
-    duration: "1 miesiąc",
-    description: "Montaż elektryki w szafach sterowniczych oraz prace magazynowe.",
-  },
 ];
 
 export const education: TimelineItem[] = [

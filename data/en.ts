@@ -433,18 +433,6 @@ export const experienceEn: Omit<TimelineItem, "org">[] = [
     description:
       "Prefabrication of panels and control cabinets: machining, assembly, diagnostics and functional testing. Electrical and pneumatic installations, cable routing.",
   },
-  {
-    role: "Intern",
-    period: "March 2023",
-    duration: "1 month",
-    description: "Prefabrication of panels and control cabinets, component assembly, diagnostics and functional testing.",
-  },
-  {
-    role: "Intern",
-    period: "November 2021",
-    duration: "1 month",
-    description: "Electrical assembly in control cabinets and warehouse work.",
-  },
 ];
 
 export const educationEn: TimelineItem[] = [
