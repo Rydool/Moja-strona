@@ -1,23 +1,28 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FaLinkedin } from "react-icons/fa";
 import { FiDownload, FiMail } from "react-icons/fi";
 import { contact } from "../data/profile";
+import { dict, localeFromPath, localePath } from "../lib/i18n";
 
 export default function Footer() {
+  const lang = localeFromPath(usePathname() ?? "/");
+  const t = dict[lang].footer;
   return (
     <footer id="contact" className="scroll-mt-16 bg-foreground text-white">
       <div className="mx-auto max-w-6xl px-5 py-16">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-orange-400">
-              Kontakt
+              {t.eyebrow}
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
-              Porozmawiajmy o praktykach, pracy lub projekcie.
+              {t.title}
             </h2>
             <p className="mt-4 max-w-lg text-slate-300">
-              Napisz do mnie mailowo lub przez LinkedIn — chętnie opowiem więcej o
-              moich projektach i doświadczeniu.
+              {t.lead}
             </p>
           </div>
 
@@ -45,7 +50,7 @@ export default function Footer() {
               className="group flex items-center gap-3 rounded-lg border border-white/15 px-4 py-3 transition-colors hover:border-orange-400 hover:bg-white/5"
             >
               <FiDownload className="text-lg text-orange-400" />
-              <span className="font-medium">Pobierz CV (PDF)</span>
+              <span className="font-medium">{t.cv}</span>
             </a>
           </div>
         </div>
@@ -53,14 +58,14 @@ export default function Footer() {
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {contact.name}</p>
           <div className="flex gap-5">
-            <Link href="/portfolio" className="hover:text-white">
-              Portfolio
+            <Link href={localePath("/portfolio", lang)} className="hover:text-white">
+              {t.portfolio}
             </Link>
-            <Link href="/certyfikaty" className="hover:text-white">
-              Certyfikaty
+            <Link href={localePath("/certyfikaty", lang)} className="hover:text-white">
+              {t.certificates}
             </Link>
-            <Link href="/aktualnosci" className="hover:text-white">
-              Aktualności
+            <Link href={localePath("/aktualnosci", lang)} className="hover:text-white">
+              {t.news}
             </Link>
           </div>
         </div>

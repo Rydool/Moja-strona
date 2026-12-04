@@ -1,16 +1,13 @@
-import type { Metadata } from "next";
+import { dict } from "../../lib/i18n";
+import { pageMetadata } from "../../lib/meta";
 
-export const metadata: Metadata = {
-  title: "Aktualności",
-  description: "Zawody, postępy w projektach i inne wydarzenia.",
-  openGraph: {
-    title: "Aktualności · Kacper Zboch",
-    description: "Zawody, postępy w projektach i inne wydarzenia.",
-    locale: "pl_PL",
-    type: "website",
-    images: ["/news/japan1.jpg"],
-  },
-};
+export const metadata = pageMetadata({
+  plPath: "/aktualnosci",
+  lang: "pl",
+  title: dict.pl.news.title,
+  description: dict.pl.news.description,
+  image: "/news/japan1.jpg",
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

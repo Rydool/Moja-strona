@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import HtmlLang from "../components/HtmlLang";
 import "./globals.css";
 import { defaultOgImage, siteUrl } from "../lib/site";
 
@@ -45,6 +46,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <HtmlLang />
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />

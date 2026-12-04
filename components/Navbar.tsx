@@ -1,20 +1,37 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-
-const links = [
-  { href: "/#about", label: "O mnie" },
-  { href: "/#experience", label: "Doświadczenie" },
-  { href: "/#skills", label: "Umiejętności" },
-  { href: "/#projects", label: "Projekty" },
-  { href: "/#certificates", label: "Certyfikaty" },
-  { href: "/aktualnosci", label: "Aktualności" },
-];
+import { dict, localeFromPath, localePath, switchPath } from "../lib/i18n";
 
 export default function Navbar() {
+  const pathname = usePathname() ?? "/";
+  const lang = localeFromPath(pathname);
+  const t = dict[lang].nav;
+  const lp = (p: string) => localePath(p, lang);
+  const links = [
+    { href: lp("/#about"), label: t.about },
+    { href: lp("/#experience"), label: t.experience },
+    { href: lp("/#skills"), label: t.skills },
+    { href: lp("/#projects"), label: t.projects },
+    { href: lp("/#certificates"), label: t.certificates },
+    { href: lp("/aktualnosci"), label: t.news },
+  ];
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const langSwitch = (
+    <Link
+      href={switchPath(pathname)}
+      hrefLang={lang === "pl" ? "en" : "pl"}
+      aria-label={t.switchLabel}
+      title={t.switchLabel}
+      onClick={() => setOpen(false)}
+      className="rounded-md border border-line px-2.5 py-1.5 font-mono text-xs font-medium text-muted transition-colors hover:border-foreground hover:text-foreground"
+    >
+      {t.switchTo}
+    </Link>
+  );
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -33,7 +50,7 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <Link
-          href="/"
+          href={lp("/")}
           className="flex items-center gap-2 font-semibold tracking-tight"
           onClick={() => setOpen(false)}
         >
@@ -54,17 +71,21 @@ export default function Navbar() {
             </Link>
           ))}
           <Link
-            href="/#contact"
+            href={lp("/#contact")}
             className="ml-2 rounded-md bg-foreground px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent"
           >
-            Kontakt
+            {t.contact}
           </Link>
+          <span className="ml-2">{langSwitch}</span>
         </div>
+
+        <div className="flex items-center gap-2 lg:hidden">
+        {langSwitch}
 
         <button
           type="button"
           className="grid h-10 w-10 place-items-center rounded-md hover:bg-black/5 lg:hidden"
-          aria-label={open ? "Zamknij menu" : "Otwórz menu"}
+          aria-label={open ? t.closeMenu : t.openMenu}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
@@ -81,11 +102,12 @@ export default function Navbar() {
             />
           </span>
         </button>
+        </div>
       </nav>
 
       {open && (
         <div className="border-t border-line bg-background px-5 pb-6 pt-2 lg:hidden">
-          {[...links, { href: "/#contact", label: "Kontakt" }].map((l) => (
+          {[...links, { href: lp("/#contact"), label: t.contact }].map((l) => (
             <Link
               key={l.href}
               href={l.href}

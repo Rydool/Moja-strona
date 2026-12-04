@@ -77,12 +77,12 @@ export function ButtonLink({
 }
 
 /** Zaślepka dla projektów, które nie mają jeszcze zdjęć. */
-export function CoverPlaceholder({ title }: { title: string }) {
+export function CoverPlaceholder({ title, label = "Zdjęcia wkrótce" }: { title: string; label?: string }) {
   return (
     <div className="bg-grid relative flex h-full w-full items-center justify-center bg-slate-100">
       <div className="text-center">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
-          Zdjęcia wkrótce
+          {label}
         </p>
         <p className="mt-2 text-lg font-semibold text-slate-400">{title}</p>
       </div>

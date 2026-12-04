@@ -1,28 +1,9 @@
-import type { Metadata } from "next";
-import CertificateCard from "../../components/CertificateCard";
-import { BackLink, SectionHeading } from "../../components/ui";
-import { certificates } from "../../data/certificates";
+import CertificatesView from "../../components/views/CertificatesView";
+import { dict } from "../../lib/i18n";
+import { pageMetadata } from "../../lib/meta";
 
-export const metadata: Metadata = {
-  title: "Certyfikaty",
-  description: "Kwalifikacje zawodowe w zawodzie technik mechatronik.",
-};
+export const metadata = pageMetadata({ plPath: "/certyfikaty", lang: "pl", title: dict.pl.certs.title, description: dict.pl.certs.description });
 
 export default function CertificatesPage() {
-  return (
-    <main className="mx-auto max-w-6xl px-5 pb-24 pt-28">
-      <BackLink href="/#certificates" label="Strona główna" />
-      <SectionHeading
-        eyebrow="Certyfikaty"
-        title="Wszystkie certyfikaty"
-        lead="Kwalifikacje zawodowe w zawodzie technik mechatronik. Kliknij kartę, aby zobaczyć dokument."
-        className="mt-8"
-      />
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {certificates.map((c) => (
-          <CertificateCard key={c.slug} cert={c} />
-        ))}
-      </div>
-    </main>
-  );
+  return <CertificatesView lang="pl" />;
 }
