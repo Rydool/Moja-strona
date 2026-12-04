@@ -5,7 +5,7 @@ import { certificates } from "../../data/certificates";
 
 export const metadata: Metadata = {
   title: "Certyfikaty",
-  description: "Kwalifikacje zawodowe, uprawnienia i certyfikaty językowe.",
+  description: "Kwalifikacje zawodowe w zawodzie technik mechatronik.",
 };
 
 export default function CertificatesPage() {
@@ -15,7 +15,7 @@ export default function CertificatesPage() {
       <SectionHeading
         eyebrow="Certyfikaty"
         title="Wszystkie certyfikaty"
-        lead="Kwalifikacje zawodowe, uprawnienia i certyfikaty językowe. Kliknij kartę, aby zobaczyć dokument."
+        lead="Kwalifikacje zawodowe w zawodzie technik mechatronik. Kliknij kartę, aby zobaczyć dokument."
         className="mt-8"
       />
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
