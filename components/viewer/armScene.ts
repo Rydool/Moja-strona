@@ -84,7 +84,7 @@ export interface ViewerStatus {
 export type ViewName = "main" | "top" | "close";
 
 const VIEWS: Record<ViewName, { pos: V3; target: V3 }> = {
-  main: { pos: [1050, -1200, 800], target: [0, -20, 170] },
+  main: { pos: [1050, 1200, 800], target: [0, 20, 170] },
   top: { pos: [0, -100, 1500], target: [0, -40, 0] },
   close: { pos: [640, 560, 340], target: [0, 150, 90] },
 };
