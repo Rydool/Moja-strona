@@ -28,11 +28,6 @@ export const certificates: Certificate[] = [
     pdf: "/certyfikaty-files/elm03.pdf",
     featured: true,
   },
-  {
-    slug: "sep",
-    title: "SEP",
-    description: "Uprawnienia elektryczne",
-  },
 ];
 
 export function getCertificate(slug: string) {

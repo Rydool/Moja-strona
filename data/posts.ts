@@ -29,7 +29,7 @@ Opracowałem moduł analizy gleby, który został wykorzystany w jednej z misji.
     id: 2,
     slug: "ramie-robotyczne-postepy",
     title: "Ramię robotyczne 6-DOF – postępy",
-    date: "2026-12-04",
+    date: "2026-11-28",
     content: `
 Przygotowałem nową stronę projektu ramienia robotycznego z pełnym opisem. Manipulator zaprojektowałem od podstaw, jego części wydrukowałem w 3D, a do sterowania napisałem własny panel działający w przeglądarce.
 
@@ -43,7 +43,7 @@ Na stronie projektu umieściłem wizualizację 3D, w której robot wykonuje mój
     id: 3,
     slug: "start-keychain3d",
     title: "Keychain3D działa online",
-    date: "2026-12-04",
+    date: "2026-10-20",
     content: `
 Uruchomiłem Keychain3D, aplikację webową do projektowania breloków do druku 3D. Opisujesz brelok słowami, agent AI tworzy model jako kod OpenSCAD, a przeglądarka od razu pokazuje go w 3D. Model poprawiasz rozmową i pobierasz jako plik STL.
 

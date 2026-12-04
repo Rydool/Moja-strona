@@ -75,6 +75,7 @@ export const projects: Project[] = [
       { label: "Liczba osi", value: "6 + chwytak" },
       { label: "Układ kinematyczny", value: "6R, nadgarstek sferyczny (A4–A6)" },
       { label: "Napęd", value: "silniki krokowe 1,8° z przekładniami" },
+      { label: "Przekładnie", value: "cykloidalne 20 : 1 (A1, A2), cykloidalne 10 : 1 (A3, A4), planetarne 3,5 : 1 (A5, A6)" },
       { label: "Przełożenia A1–A6", value: "9,64 · 20 · 20 · 10 · 9,13 · 4,57 : 1" },
       { label: "Zakresy przegubów", value: "A1 ±180°, A2 −105…100°, A3 ±180°, A4 ±270°, A5 ±110°, A6 ±270° (limity programowe)" },
       { label: "Sterownik", value: "ESP32-S3, firmware zgodny z GRBL" },
@@ -117,7 +118,7 @@ export const projects: Project[] = [
         ],
         bullets: [
           "Zasięg: oś A2 na wysokości 270 mm, przedramię 207,5 mm, od środka nadgarstka do końcówki 133,25 mm.",
-          "Napęd: silniki krokowe i osobna przekładnia redukcyjna na każdej osi, od 4,6 : 1 (A6) do 20 : 1 (A2, A3).",
+          "Napęd: silniki krokowe z przekładniami na każdej osi: cykloidalne 20 : 1 w osiach A1 i A2, mniejsze cykloidalne 10 : 1 w A3 i A4 oraz planetarne 3,5 : 1 w A5 i A6.",
           "Chwytak: dwie szczęki napędzane serwem, rozwarcie ok. 30 mm.",
           "Wykonanie: człony i obudowy drukowane w 3D.",
         ],
@@ -163,7 +164,7 @@ export const projects: Project[] = [
             {
               src: `${ARM}/cad-przekladnia.webp`,
               alt: "Przekładnia planetarna",
-              caption: "Przekładnia planetarna: koło słoneczne, trzy satelity i wieniec.",
+              caption: "Przekładnia planetarna 3,5 : 1 osi A5 i A6: koło słoneczne, trzy satelity i wieniec.",
               width: 1600,
               height: 900,
             },
@@ -323,19 +324,19 @@ export const projects: Project[] = [
       { label: "Przełożenie", value: "20 : 1" },
       { label: "Wykonanie", value: "elementy drukowane w 3D" },
       { label: "Elementy metalowe", value: "stalowe pręty, mosiężne tulejki" },
-      { label: "Zastosowanie", value: "oś A2 ramienia robotycznego 6-DOF" },
+      { label: "Zastosowanie", value: "osie A1 i A2 ramienia robotycznego 6-DOF" },
     ],
     sections: [
       {
         title: "O projekcie",
         icon: "info",
         paragraphs: [
-          "Przekładnia cykloidalna to kompaktowy reduktor o dużym przełożeniu: tu 20 : 1, czyli 20 obrotów silnika daje jeden obrót wyjścia. Zaprojektowałem ją od zera do ramienia robotycznego 6-DOF, gdzie napędza oś A2.",
+          "Przekładnia cykloidalna to kompaktowy reduktor o dużym przełożeniu: tu 20 : 1, czyli 20 obrotów silnika daje jeden obrót wyjścia. Zaprojektowałem ją od zera do ramienia robotycznego 6-DOF, gdzie napędza osie A1 i A2. W osiach A3 i A4 pracują mniejsze przekładnie cykloidalne 10 : 1.",
           "Tarcze cykloidalne toczą się po pierścieniu sworzni, co w jednym stopniu daje duże przełożenie przy małych gabarytach.",
         ],
         bullets: [
           "Materiały: obudowa i tarcze drukowane w 3D, sworznie ze stalowych prętów, tulejki mosiężne.",
-          "Zastosowanie: oś A2 ramienia robotycznego 6-DOF.",
+          "Zastosowanie: osie A1 i A2 ramienia robotycznego 6-DOF.",
         ],
         figures: [
           {
