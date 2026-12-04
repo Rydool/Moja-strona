@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FaLinkedin } from "react-icons/fa";
-import { FiMail } from "react-icons/fi";
+import { FiDownload, FiMail } from "react-icons/fi";
 import { contact } from "../data/profile";
 
 export default function Footer() {
@@ -37,6 +37,15 @@ export default function Footer() {
             >
               <FaLinkedin className="text-lg text-orange-400" />
               <span className="font-medium">linkedin.com/in/kacperzboch</span>
+            </a>
+            <a
+              href={contact.cv}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-3 rounded-lg border border-white/15 px-4 py-3 transition-colors hover:border-orange-400 hover:bg-white/5"
+            >
+              <FiDownload className="text-lg text-orange-400" />
+              <span className="font-medium">Pobierz CV (PDF)</span>
             </a>
           </div>
         </div>

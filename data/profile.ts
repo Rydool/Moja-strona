@@ -1,6 +1,7 @@
 export const contact = {
   name: "Kacper Zboch",
   email: "kacper.zboch1@gmail.com",
+  cv: "/cv/Kacper-Zboch-CV.pdf",
   linkedin: "https://www.linkedin.com/in/kacperzboch/",
 };
 
